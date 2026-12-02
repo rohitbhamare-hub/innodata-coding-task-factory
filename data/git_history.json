@@ -1,0 +1,770 @@
+{
+  "repository_root": "click",
+  "analyzed_commit": {
+    "hash": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "describe": "8.5.1",
+    "commit_date": "2026-11-05T22:25:43-08:00"
+  },
+  "commits_inspected": 200,
+  "summary": {
+    "commits_inspected": 200,
+    "unique_files_changed": 130,
+    "active_source_modules": 16
+  },
+  "frequently_changed_modules": [
+    {
+      "module_name": "click.core",
+      "file_path": "src/click/core.py",
+      "commit_count": 40,
+      "insertions": 985,
+      "deletions": 597,
+      "total_churn": 1582
+    },
+    {
+      "module_name": "click._termui_impl",
+      "file_path": "src/click/_termui_impl.py",
+      "commit_count": 21,
+      "insertions": 456,
+      "deletions": 338,
+      "total_churn": 794
+    },
+    {
+      "module_name": "click.termui",
+      "file_path": "src/click/termui.py",
+      "commit_count": 20,
+      "insertions": 284,
+      "deletions": 143,
+      "total_churn": 427
+    },
+    {
+      "module_name": "click.types",
+      "file_path": "src/click/types.py",
+      "commit_count": 17,
+      "insertions": 495,
+      "deletions": 267,
+      "total_churn": 762
+    },
+    {
+      "module_name": "click.shell_completion",
+      "file_path": "src/click/shell_completion.py",
+      "commit_count": 16,
+      "insertions": 222,
+      "deletions": 97,
+      "total_churn": 319
+    },
+    {
+      "module_name": "click.utils",
+      "file_path": "src/click/utils.py",
+      "commit_count": 12,
+      "insertions": 135,
+      "deletions": 86,
+      "total_churn": 221
+    },
+    {
+      "module_name": "click.testing",
+      "file_path": "src/click/testing.py",
+      "commit_count": 10,
+      "insertions": 323,
+      "deletions": 101,
+      "total_churn": 424
+    },
+    {
+      "module_name": "click._compat",
+      "file_path": "src/click/_compat.py",
+      "commit_count": 7,
+      "insertions": 13,
+      "deletions": 45,
+      "total_churn": 58
+    },
+    {
+      "module_name": "click",
+      "file_path": "src/click/__init__.py",
+      "commit_count": 6,
+      "insertions": 28,
+      "deletions": 7,
+      "total_churn": 35
+    },
+    {
+      "module_name": "click.exceptions",
+      "file_path": "src/click/exceptions.py",
+      "commit_count": 5,
+      "insertions": 97,
+      "deletions": 27,
+      "total_churn": 124
+    },
+    {
+      "module_name": "click.formatting",
+      "file_path": "src/click/formatting.py",
+      "commit_count": 5,
+      "insertions": 27,
+      "deletions": 8,
+      "total_churn": 35
+    },
+    {
+      "module_name": "click.decorators",
+      "file_path": "src/click/decorators.py",
+      "commit_count": 4,
+      "insertions": 90,
+      "deletions": 16,
+      "total_churn": 106
+    },
+    {
+      "module_name": "click.parser",
+      "file_path": "src/click/parser.py",
+      "commit_count": 4,
+      "insertions": 19,
+      "deletions": 18,
+      "total_churn": 37
+    },
+    {
+      "module_name": "click._utils",
+      "file_path": "src/click/_utils.py",
+      "commit_count": 2,
+      "insertions": 13,
+      "deletions": 4,
+      "total_churn": 17
+    },
+    {
+      "module_name": "click._winconsole",
+      "file_path": "src/click/_winconsole.py",
+      "commit_count": 2,
+      "insertions": 3,
+      "deletions": 7,
+      "total_churn": 10
+    },
+    {
+      "module_name": "click._textwrap",
+      "file_path": "src/click/_textwrap.py",
+      "commit_count": 1,
+      "insertions": 139,
+      "deletions": 2,
+      "total_churn": 141
+    }
+  ],
+  "frequently_modified_files": [
+    {
+      "file_path": "CHANGES.rst",
+      "commit_count": 69,
+      "insertions": 297,
+      "deletions": 3076,
+      "total_churn": 3373
+    },
+    {
+      "file_path": "CHANGES.md",
+      "commit_count": 45,
+      "insertions": 3269,
+      "deletions": 27,
+      "total_churn": 3296
+    },
+    {
+      "file_path": "src/click/core.py",
+      "commit_count": 40,
+      "insertions": 985,
+      "deletions": 597,
+      "total_churn": 1582
+    },
+    {
+      "file_path": "tests/test_termui.py",
+      "commit_count": 24,
+      "insertions": 1483,
+      "deletions": 223,
+      "total_churn": 1706
+    },
+    {
+      "file_path": "src/click/_termui_impl.py",
+      "commit_count": 21,
+      "insertions": 456,
+      "deletions": 338,
+      "total_churn": 794
+    },
+    {
+      "file_path": "src/click/termui.py",
+      "commit_count": 20,
+      "insertions": 284,
+      "deletions": 143,
+      "total_churn": 427
+    },
+    {
+      "file_path": "pyproject.toml",
+      "commit_count": 19,
+      "insertions": 36,
+      "deletions": 27,
+      "total_churn": 63
+    },
+    {
+      "file_path": "tests/test_options.py",
+      "commit_count": 17,
+      "insertions": 1553,
+      "deletions": 416,
+      "total_churn": 1969
+    },
+    {
+      "file_path": "uv.lock",
+      "commit_count": 17,
+      "insertions": 722,
+      "deletions": 441,
+      "total_churn": 1163
+    },
+    {
+      "file_path": "src/click/types.py",
+      "commit_count": 17,
+      "insertions": 495,
+      "deletions": 267,
+      "total_churn": 762
+    },
+    {
+      "file_path": "src/click/shell_completion.py",
+      "commit_count": 16,
+      "insertions": 222,
+      "deletions": 97,
+      "total_churn": 319
+    },
+    {
+      "file_path": "tests/test_utils.py",
+      "commit_count": 13,
+      "insertions": 140,
+      "deletions": 892,
+      "total_churn": 1032
+    },
+    {
+      "file_path": "src/click/utils.py",
+      "commit_count": 12,
+      "insertions": 135,
+      "deletions": 86,
+      "total_churn": 221
+    },
+    {
+      "file_path": "tests/test_arguments.py",
+      "commit_count": 10,
+      "insertions": 630,
+      "deletions": 427,
+      "total_churn": 1057
+    },
+    {
+      "file_path": "tests/test_testing.py",
+      "commit_count": 10,
+      "insertions": 493,
+      "deletions": 126,
+      "total_churn": 619
+    },
+    {
+      "file_path": "tests/test_basic.py",
+      "commit_count": 10,
+      "insertions": 372,
+      "deletions": 135,
+      "total_churn": 507
+    },
+    {
+      "file_path": "src/click/testing.py",
+      "commit_count": 10,
+      "insertions": 323,
+      "deletions": 101,
+      "total_churn": 424
+    },
+    {
+      "file_path": "tests/test_shell_completion.py",
+      "commit_count": 10,
+      "insertions": 175,
+      "deletions": 166,
+      "total_churn": 341
+    },
+    {
+      "file_path": "tests/test_types.py",
+      "commit_count": 7,
+      "insertions": 188,
+      "deletions": 445,
+      "total_churn": 633
+    },
+    {
+      "file_path": "tests/test_defaults.py",
+      "commit_count": 7,
+      "insertions": 225,
+      "deletions": 33,
+      "total_churn": 258
+    },
+    {
+      "file_path": "docs/utils.md",
+      "commit_count": 7,
+      "insertions": 43,
+      "deletions": 46,
+      "total_churn": 89
+    },
+    {
+      "file_path": "docs/documentation.md",
+      "commit_count": 7,
+      "insertions": 63,
+      "deletions": 9,
+      "total_churn": 72
+    },
+    {
+      "file_path": "src/click/_compat.py",
+      "commit_count": 7,
+      "insertions": 13,
+      "deletions": 45,
+      "total_churn": 58
+    },
+    {
+      "file_path": "docs/testing.md",
+      "commit_count": 6,
+      "insertions": 236,
+      "deletions": 151,
+      "total_churn": 387
+    },
+    {
+      "file_path": "docs/options.md",
+      "commit_count": 6,
+      "insertions": 343,
+      "deletions": 43,
+      "total_churn": 386
+    },
+    {
+      "file_path": "docs/faqs.md",
+      "commit_count": 6,
+      "insertions": 221,
+      "deletions": 0,
+      "total_churn": 221
+    },
+    {
+      "file_path": "tests/test_commands.py",
+      "commit_count": 6,
+      "insertions": 148,
+      "deletions": 8,
+      "total_churn": 156
+    },
+    {
+      "file_path": "src/click/__init__.py",
+      "commit_count": 6,
+      "insertions": 28,
+      "deletions": 7,
+      "total_churn": 35
+    },
+    {
+      "file_path": "docs/upgrade-guides.md",
+      "commit_count": 6,
+      "insertions": 6,
+      "deletions": 6,
+      "total_churn": 12
+    },
+    {
+      "file_path": "tests/test_deprecations.py",
+      "commit_count": 5,
+      "insertions": 185,
+      "deletions": 112,
+      "total_churn": 297
+    }
+  ],
+  "high_churn_files": [
+    {
+      "file_path": "CHANGES.rst",
+      "commit_count": 69,
+      "insertions": 297,
+      "deletions": 3076,
+      "total_churn": 3373
+    },
+    {
+      "file_path": "CHANGES.md",
+      "commit_count": 45,
+      "insertions": 3269,
+      "deletions": 27,
+      "total_churn": 3296
+    },
+    {
+      "file_path": "tests/test_options.py",
+      "commit_count": 17,
+      "insertions": 1553,
+      "deletions": 416,
+      "total_churn": 1969
+    },
+    {
+      "file_path": "tests/test_termui.py",
+      "commit_count": 24,
+      "insertions": 1483,
+      "deletions": 223,
+      "total_churn": 1706
+    },
+    {
+      "file_path": "src/click/core.py",
+      "commit_count": 40,
+      "insertions": 985,
+      "deletions": 597,
+      "total_churn": 1582
+    },
+    {
+      "file_path": "uv.lock",
+      "commit_count": 17,
+      "insertions": 722,
+      "deletions": 441,
+      "total_churn": 1163
+    },
+    {
+      "file_path": "tests/test_arguments.py",
+      "commit_count": 10,
+      "insertions": 630,
+      "deletions": 427,
+      "total_churn": 1057
+    },
+    {
+      "file_path": "tests/test_utils.py",
+      "commit_count": 13,
+      "insertions": 140,
+      "deletions": 892,
+      "total_churn": 1032
+    },
+    {
+      "file_path": "src/click/_termui_impl.py",
+      "commit_count": 21,
+      "insertions": 456,
+      "deletions": 338,
+      "total_churn": 794
+    },
+    {
+      "file_path": "src/click/types.py",
+      "commit_count": 17,
+      "insertions": 495,
+      "deletions": 267,
+      "total_churn": 762
+    },
+    {
+      "file_path": "tests/test_types.py",
+      "commit_count": 7,
+      "insertions": 188,
+      "deletions": 445,
+      "total_churn": 633
+    },
+    {
+      "file_path": "tests/test_testing.py",
+      "commit_count": 10,
+      "insertions": 493,
+      "deletions": 126,
+      "total_churn": 619
+    },
+    {
+      "file_path": "tests/test_basic.py",
+      "commit_count": 10,
+      "insertions": 372,
+      "deletions": 135,
+      "total_churn": 507
+    },
+    {
+      "file_path": "src/click/termui.py",
+      "commit_count": 20,
+      "insertions": 284,
+      "deletions": 143,
+      "total_churn": 427
+    },
+    {
+      "file_path": "src/click/testing.py",
+      "commit_count": 10,
+      "insertions": 323,
+      "deletions": 101,
+      "total_churn": 424
+    },
+    {
+      "file_path": "docs/testing.md",
+      "commit_count": 6,
+      "insertions": 236,
+      "deletions": 151,
+      "total_churn": 387
+    },
+    {
+      "file_path": "docs/options.md",
+      "commit_count": 6,
+      "insertions": 343,
+      "deletions": 43,
+      "total_churn": 386
+    },
+    {
+      "file_path": "tests/test_shell_completion.py",
+      "commit_count": 10,
+      "insertions": 175,
+      "deletions": 166,
+      "total_churn": 341
+    },
+    {
+      "file_path": "tests/test_utils/test_open_file.py",
+      "commit_count": 3,
+      "insertions": 161,
+      "deletions": 166,
+      "total_churn": 327
+    },
+    {
+      "file_path": "src/click/shell_completion.py",
+      "commit_count": 16,
+      "insertions": 222,
+      "deletions": 97,
+      "total_churn": 319
+    },
+    {
+      "file_path": "tests/test_deprecations.py",
+      "commit_count": 5,
+      "insertions": 185,
+      "deletions": 112,
+      "total_churn": 297
+    },
+    {
+      "file_path": "tests/test_formatting.py",
+      "commit_count": 5,
+      "insertions": 271,
+      "deletions": 10,
+      "total_churn": 281
+    },
+    {
+      "file_path": "tests/test_compat.py",
+      "commit_count": 2,
+      "insertions": 262,
+      "deletions": 2,
+      "total_churn": 264
+    },
+    {
+      "file_path": "tests/test_utils_2/test_echo_via_pager.py",
+      "commit_count": 1,
+      "insertions": 259,
+      "deletions": 0,
+      "total_churn": 259
+    },
+    {
+      "file_path": "tests/test_defaults.py",
+      "commit_count": 7,
+      "insertions": 225,
+      "deletions": 33,
+      "total_churn": 258
+    },
+    {
+      "file_path": "tests/test_utils/test_style.py",
+      "commit_count": 4,
+      "insertions": 183,
+      "deletions": 72,
+      "total_churn": 255
+    },
+    {
+      "file_path": "src/click/utils.py",
+      "commit_count": 12,
+      "insertions": 135,
+      "deletions": 86,
+      "total_churn": 221
+    },
+    {
+      "file_path": "docs/faqs.md",
+      "commit_count": 6,
+      "insertions": 221,
+      "deletions": 0,
+      "total_churn": 221
+    },
+    {
+      "file_path": "tests/test_abort_interrupt.py",
+      "commit_count": 2,
+      "insertions": 192,
+      "deletions": 17,
+      "total_churn": 209
+    },
+    {
+      "file_path": "docs/standalone-apps-nuitka.md",
+      "commit_count": 1,
+      "insertions": 208,
+      "deletions": 0,
+      "total_churn": 208
+    }
+  ],
+  "recent_commits": [
+    {
+      "hash": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "short_hash": "cf19179",
+      "author": "Eddie Girling",
+      "date": "2026-11-05T22:25:43-08:00",
+      "subject": "Release version 8.5.1",
+      "files_changed_count": 2
+    },
+    {
+      "hash": "1ff766d6a38cf80d9b881e629ec5037e793c2bcf",
+      "short_hash": "1ff766d",
+      "author": "Eddie Girling",
+      "date": "2026-11-05T22:24:46-08:00",
+      "subject": "Remove documentation changelog entry.",
+      "files_changed_count": 1
+    },
+    {
+      "hash": "df7fe0b97297d07748dc2f88008e2bd136e0cf43",
+      "short_hash": "df7fe0b",
+      "author": "Kevin Deldycke",
+      "date": "2026-11-06T09:06:58+04:00",
+      "subject": "Remove issue and PR references outside the changelog",
+      "files_changed_count": 26
+    },
+    {
+      "hash": "9048ab0c885f3a5a320f00559d0cbb8769113741",
+      "short_hash": "9048ab0",
+      "author": "Kevin Deldycke",
+      "date": "2026-11-05T15:36:50+04:00",
+      "subject": "Bump `pypa/gh-action-pypi-publish` to `v1.14.3`",
+      "files_changed_count": 1
+    },
+    {
+      "hash": "ff0c3692a06e3bbf464ab31fe745cce02dfd16ca",
+      "short_hash": "ff0c369",
+      "author": "Kevin Deldycke",
+      "date": "2026-11-05T11:54:46+04:00",
+      "subject": "Add a standalone application guide for Nuitka",
+      "files_changed_count": 4
+    },
+    {
+      "hash": "c4dd0cd968f61d0ee7a163af810bd695ed893ec3",
+      "short_hash": "c4dd0cd",
+      "author": "Kevin Deldycke",
+      "date": "2026-10-31T16:43:45+04:00",
+      "subject": "Stop passing a deprecated command's help text through `gettext`",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "5c1963ae06bf17094f67dcb8f64c089ef1e52209",
+      "short_hash": "5c1963a",
+      "author": "Kevin Deldycke",
+      "date": "2026-10-29T18:29:12+04:00",
+      "subject": "Document `less` interruption behavior",
+      "files_changed_count": 1
+    },
+    {
+      "hash": "685dadf1499d785082ab2c0b8e7c226b200b968d",
+      "short_hash": "685dadf",
+      "author": "Kevin Deldycke",
+      "date": "2026-10-29T13:40:24+04:00",
+      "subject": "Add more round-trip tests for `unstyle()`",
+      "files_changed_count": 1
+    },
+    {
+      "hash": "c53d3732b98c764932e146c007146ad402acb229",
+      "short_hash": "c53d373",
+      "author": "Kevin Deldycke",
+      "date": "2026-10-06T15:54:38+02:00",
+      "subject": "Fix `show_envvar` output for a sequence or an empty `envvar`",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "d036881798e34289a49b18a5c550c7cf687e5a7a",
+      "short_hash": "d036881",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-11T17:18:27+04:00",
+      "subject": "Revert \"Deprecate a parameter name that is not a Python identifier\"",
+      "files_changed_count": 6
+    },
+    {
+      "hash": "e2bddbc801dabc4efc3c3c1e32b53b3f938d3efc",
+      "short_hash": "e2bddbc",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-11T17:02:38+04:00",
+      "subject": "Deprecate a parameter name that is not a Python identifier",
+      "files_changed_count": 6
+    },
+    {
+      "hash": "f67c2bb6c2f055c1c7a57cd46c3697fc26a7742e",
+      "short_hash": "f67c2bb",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-11T11:01:09+04:00",
+      "subject": "Fix short help abbreviation",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "05f6fd0df4ecbd104eb7a229f9f185c2484dee69",
+      "short_hash": "05f6fd0",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-10T13:11:43+04:00",
+      "subject": "Always return a help record for an `Argument`",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "405a5481e4dbd5022799993d787bd8446137d9a3",
+      "short_hash": "405a548",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-10T13:05:45+04:00",
+      "subject": "Move common `help` argument from `Option` and `Argument` to `Parameter`",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "f25f697a439acc2b0d84aa8f5413330f4e2e75cf",
+      "short_hash": "f25f697",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-10T12:18:39+04:00",
+      "subject": "List every argument in the `Positional arguments` help section",
+      "files_changed_count": 5
+    },
+    {
+      "hash": "22177f857a34e3c35ba957553853a37f23feb37e",
+      "short_hash": "22177f8",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-08T14:43:15+04:00",
+      "subject": "`path_type` narrows the converted value's type for `convert` and `prompt`",
+      "files_changed_count": 4
+    },
+    {
+      "hash": "b8a4486d52083981babc1642449420db6b09662e",
+      "short_hash": "b8a4486",
+      "author": "Eddie Girling",
+      "date": "2026-09-05T18:22:18-07:00",
+      "subject": "Split out types tests.",
+      "files_changed_count": 13
+    },
+    {
+      "hash": "fa99fbd7b96883c60275203b62914d3ce6d51010",
+      "short_hash": "fa99fbd",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-02T09:25:16+02:00",
+      "subject": "Use the `kbd` role for keyboard sequences in the docs",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "271effb3d96da5575eb527216ce3552bd7628fab",
+      "short_hash": "271effb",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-02T08:40:51+02:00",
+      "subject": "Add `Option.get_help_spec` to return the option's help left part",
+      "files_changed_count": 3
+    },
+    {
+      "hash": "bb86cdea6e83bc8e2711290eeffb4c8654baa7a3",
+      "short_hash": "bb86cde",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-02T00:46:28+02:00",
+      "subject": "Document calling a command as a regular function",
+      "files_changed_count": 1
+    },
+    {
+      "hash": "cb43e055741b2416bf3ec46b5f84b140cca23e18",
+      "short_hash": "cb43e05",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-01T12:08:27+02:00",
+      "subject": "Add FAQ entry about tab completion in prompts",
+      "files_changed_count": 2
+    },
+    {
+      "hash": "394088a09a210c152a4295e4a493ffdebd4c5047",
+      "short_hash": "394088a",
+      "author": "Kevin Deldycke",
+      "date": "2026-09-01T08:48:50+02:00",
+      "subject": "Test frozen types; Documents type conversion",
+      "files_changed_count": 6
+    },
+    {
+      "hash": "c4597ed340477f3a69cfb8a9944149fab9d09b74",
+      "short_hash": "c4597ed",
+      "author": "Kevin Deldycke",
+      "date": "2026-08-31T22:38:47+02:00",
+      "subject": "Document completion of path in shells",
+      "files_changed_count": 2
+    },
+    {
+      "hash": "fc518e41218b447e875fe27244ae692c269bcb77",
+      "short_hash": "fc518e4",
+      "author": "Kevin Deldycke",
+      "date": "2026-08-31T22:34:35+02:00",
+      "subject": "Fix race condition on `KeyboardInterrupt` arriving in `Command.main()`",
+      "files_changed_count": 4
+    },
+    {
+      "hash": "94f17e276fbdd7348b88b05170923ecacb7b32bf",
+      "short_hash": "94f17e2",
+      "author": "Kevin Deldycke",
+      "date": "2026-08-31T10:47:36+02:00",
+      "subject": "Remove unused bindings and constants from `_winconsole`",
+      "files_changed_count": 1
+    }
+  ]
+}

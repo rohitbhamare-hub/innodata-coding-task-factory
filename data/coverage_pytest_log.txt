@@ -1,0 +1,113 @@
+============================= test session starts ==============================
+platform darwin -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
+cachedir: /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp4jbfm7jb/.pytest_cache
+rootdir: /Users/rohitbhamare/Documents/innodata-coding-task-factory/repository/click
+configfile: pyproject.toml
+testpaths: tests
+plugins: cov-7.1.0
+collected 33459 items / 31000 deselected / 2459 selected
+
+tests/test_abort_interrupt.py ........                                   [  0%]
+tests/test_arguments.py ................................................ [  2%]
+....................................................................     [  5%]
+tests/test_basic.py .................................................... [  7%]
+.........................................................                [  9%]
+tests/test_chain.py ...............x                                     [ 10%]
+tests/test_command_decorators.py .........                               [ 10%]
+tests/test_commands.py ................................................. [ 12%]
+.......................................................                  [ 14%]
+tests/test_compat.py ................................................... [ 16%]
+........................................................................ [ 19%]
+....................................................                     [ 21%]
+tests/test_context.py ..............................                     [ 23%]
+tests/test_custom_classes.py ......                                      [ 23%]
+tests/test_defaults.py ..............................................    [ 25%]
+tests/test_deprecations.py ............................                  [ 26%]
+tests/test_exceptions/test_FileError.py .                                [ 26%]
+tests/test_formatting.py .....................................           [ 27%]
+tests/test_imports.py .                                                  [ 27%]
+tests/test_info_dict.py ......................................           [ 29%]
+tests/test_normalization.py ...                                          [ 29%]
+tests/test_options.py .................................................. [ 31%]
+........................................................................ [ 34%]
+........................................................................ [ 37%]
+........................................................................ [ 40%]
+........................................................................ [ 43%]
+........................................................................ [ 46%]
+........................................................................ [ 49%]
+........................................................................ [ 52%]
+........................................................................ [ 55%]
+..................................................                       [ 57%]
+tests/test_parser.py .......                                             [ 57%]
+tests/test_shell_completion.py ......................................... [ 59%]
+.................                                                        [ 59%]
+tests/test_stream_lifecycle.py ........................                  [ 60%]
+tests/test_termui.py ................................................... [ 62%]
+.....sssssssssssssssssssss..................ss.......................... [ 65%]
+........................................................................ [ 68%]
+........................................................................ [ 71%]
+...............                                                          [ 72%]
+tests/test_testing.py .................................s...........      [ 73%]
+tests/test_types/test_Choice.py .                                        [ 74%]
+tests/test_types/test_File.py ..                                         [ 74%]
+tests/test_types/test_FloatRange.py ........                             [ 74%]
+tests/test_types/test_FuncParamType.py ..                                [ 74%]
+tests/test_types/test_IntRange.py ..............                         [ 75%]
+tests/test_types/test_ParamType.py ..                                    [ 75%]
+tests/test_types/test_Path.py ..s......                                  [ 75%]
+tests/test_types/test_convert_type.py ..............................     [ 76%]
+tests/test_utils/test_KeepOpenFile.py .                                  [ 76%]
+tests/test_utils/test_LazyFile.py .                                      [ 76%]
+tests/test_utils/test__detect_program_name.py ......                     [ 77%]
+tests/test_utils/test__expand_args.py .                                  [ 77%]
+tests/test_utils/test_confirm.py ..                                      [ 77%]
+tests/test_utils/test_echo.py ......                                     [ 77%]
+tests/test_utils/test_echo_via_pager.py ................................ [ 78%]
+.............................                                            [ 79%]
+tests/test_utils/test_format_filename.py .                               [ 79%]
+tests/test_utils/test_make_default_short_help.py ....................... [ 80%]
+.............                                                            [ 81%]
+tests/test_utils/test_open_file.py ...........                           [ 81%]
+tests/test_utils/test_prompt.py .........                                [ 82%]
+tests/test_utils/test_sentinel.py ..........                             [ 82%]
+tests/test_utils/test_style.py ......................................... [ 84%]
+........................................................................ [ 87%]
+........................................................................ [ 90%]
+........................................................................ [ 93%]
+........................................................................ [ 96%]
+........................................................................ [ 98%]
+..........................                                               [100%]
+
+================================ tests coverage ================================
+_______________ coverage: platform darwin, python 3.14.3-final-0 _______________
+
+Name                            Stmts   Miss Branch BrPart  Cover   Missing
+---------------------------------------------------------------------------
+src/click/__init__.py              92      0     12      0   100%
+src/click/_compat.py              293     74     86     23    72%   29->31, 32, 47-48, 55, 77-78, 82, 109-114, 119-126, 130, 134-141, 147-151, 157-158, 170-172, 191, 209, 251, 267, 274, 322, 329, 334-337, 343, 350, 357, 401, 408, 410, 437-445, 464, 468, 477, 485, 488, 497, 518-523, 544, 561-562, 568-569
+src/click/_termui_impl.py         511    144    192     17    69%   36-37, 80, 197->199, 209-220, 264-274, 312, 362, 408-409, 420, 434, 475, 599, 613-614, 627-628, 697-709, 753, 755, 757->760, 761, 784, 790, 798-864, 868-875, 879-929, 940-960, 963-970
+src/click/_textwrap.py            103     22     50      5    73%   63-64, 83, 85-90, 126->94, 140-160
+src/click/_utils.py                22      0      0      0   100%
+src/click/_winconsole.py          162    162     28      0     0%   9-292
+src/click/core.py                1355     74    582     40    93%   94, 142-144, 730->734, 741, 821, 885, 924, 927->926, 1248, 1304->exit, 1324-1328, 1358->1357, 1535-1538, 1543, 1603-1607, 1637->1641, 1653, 1658, 1661, 1753->1756, 1759->1772, 1793, 1809, 1950-1955, 1987, 2002->exit, 2165-2167, 2171, 2174-2188, 2191-2196, 2460, 2468, 2511, 2741, 2852, 2881->2886, 3017, 3191, 3193, 3275, 3286->3288, 3303, 3306-3308, 3415, 3440, 3498->3501, 3502, 3687-3692, 3738, 3764-3766, 3798
+src/click/decorators.py           199     31     68      9    81%   219, 389-401, 412-418, 479->482, 483-497, 501, 507->510, 510->537, 538, 548->551, 585
+src/click/exceptions.py           167     10     48     14    88%   21, 58->61, 88->90, 148, 152, 186, 190, 196->199, 200->210, 206, 217-220, 229, 248->251, 284->287
+src/click/formatting.py           147      5     52      6    94%   80, 134->136, 210->exit, 246, 258-259, 271
+src/click/globals.py               22      1      6      1    93%   39
+src/click/parser.py               243      5    108      6    97%   94->77, 96, 144, 157, 181, 381
+src/click/shell_completion.py     244     19     62      6    90%   42, 55, 396-422, 717, 731, 768, 770-771
+src/click/termui.py               222     18    100      8    91%   72->76, 80-82, 130-133, 282->279, 344, 609-613, 947-949, 980-982, 988-990, 1013, 1016->1018, 1020-1021, 1023->exit
+src/click/testing.py              348     14     66      4    96%   26, 58, 61, 64, 67, 221, 313-314, 372, 662-663, 692, 795-796
+src/click/types.py                492     38    132     13    91%   43, 57, 113-120, 203, 286-287, 301, 314-322, 326, 570, 590, 685->688, 732-733, 741, 773, 885, 895, 907, 1001->1004, 1015->1021, 1153, 1207, 1216, 1225, 1390-1395
+src/click/utils.py                235     42     88     10    80%   33, 45-47, 55-58, 135, 149-151, 180->exit, 234, 322->333, 350, 375-378, 418, 503-515, 535, 538-544, 547, 574, 577, 638->641, 641->644, 646-647
+---------------------------------------------------------------------------
+TOTAL                            4857    659   1680    162    85%
+Coverage JSON written to file /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp4jbfm7jb/coverage.json
+======== 2433 passed, 25 skipped, 31000 deselected, 1 xfailed in 4.22s =========
+
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x10d6c3790>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d6c3790>
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x107f667a0>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107f667a0>
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x10d8ed7b0>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d8ed7b0>

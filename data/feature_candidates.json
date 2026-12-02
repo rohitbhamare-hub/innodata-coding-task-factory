@@ -1,0 +1,461 @@
+{
+  "repository_root": "click",
+  "baseline_commit": {
+    "hash": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+    "describe": "8.5.1",
+    "commit_date": "2026-11-05T22:25:43-08:00"
+  },
+  "summary": {
+    "total_candidates": 9,
+    "llm_augmented": 0
+  },
+  "candidates": [
+    {
+      "candidate_id": "FEAT-001",
+      "feature_title": "Close-match suggestions for invalid Choice values",
+      "description": "Extend click.types.Choice to optionally suggest closest valid choices (e.g., via difflib.get_close_matches) when a user supplies an invalid value.",
+      "affected_modules": [
+        "click.types",
+        "click.exceptions"
+      ],
+      "related_functions": [
+        "click.types.Choice.__init__",
+        "click.types.Choice.convert",
+        "click.types.Choice.to_info_dict"
+      ],
+      "existing_behaviour": "Choice.__init__(choices, case_sensitive=True) validates exact or case-folded membership and raises BadParameter listing all valid choices.",
+      "proposed_behaviour": "Add an optional suggest_on_error: bool = False (or max_suggestions) parameter to Choice.__init__ so Choice.convert appends 'Did you mean ...?' hints using stdlib difflib when close matches exist.",
+      "evidence": {
+        "module": "click.types",
+        "file_path": "src/click/types.py",
+        "coverage_percent": 90.54,
+        "missing_lines_sample": [
+          43,
+          57,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          120,
+          203,
+          286,
+          287,
+          301,
+          314,
+          315
+        ],
+        "git_commit_count": 17,
+        "git_total_churn": 762,
+        "dependency_in_degree": 3,
+        "dependency_out_degree": 5,
+        "direct_test_files": [
+          "tests/test_info_dict.py",
+          "tests/test_shell_completion.py"
+        ],
+        "approximate_test_files": [],
+        "ast_anchor": "Choice.__init__ (line 342)"
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-002",
+      "feature_title": "Native command alias support on Group",
+      "description": "Allow registering and resolving command aliases in click.core.Group and displaying them in help output.",
+      "affected_modules": [
+        "click.core",
+        "click.decorators",
+        "click.formatting"
+      ],
+      "related_functions": [
+        "click.core.Group.add_command",
+        "click.core.Group.get_command",
+        "click.core.Group.format_commands",
+        "click.core.Group.command"
+      ],
+      "existing_behaviour": "Group maps each Command to a single primary name in self.commands; supporting aliases requires subclassing Group.get_command manually.",
+      "proposed_behaviour": "Support an optional aliases: Sequence[str] | None = None parameter on Group.add_command and Group.command/group decorators, resolve aliases in Group.get_command, and render aliases alongside primary names in format_commands.",
+      "evidence": {
+        "module": "click.core",
+        "file_path": "src/click/core.py",
+        "coverage_percent": 92.98,
+        "missing_lines_sample": [
+          94,
+          142,
+          143,
+          144,
+          741,
+          821,
+          885,
+          924,
+          1248,
+          1324,
+          1325,
+          1327,
+          1328,
+          1535,
+          1537
+        ],
+        "git_commit_count": 40,
+        "git_total_churn": 1582,
+        "dependency_in_degree": 8,
+        "dependency_out_degree": 10,
+        "direct_test_files": [
+          "tests/test_context.py",
+          "tests/test_defaults.py",
+          "tests/test_deprecations.py",
+          "tests/test_shell_completion.py"
+        ],
+        "approximate_test_files": [],
+        "ast_anchor": "Group (line 1671)"
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-003",
+      "feature_title": "Throughput rate and unit formatting in ProgressBar",
+      "description": "Add optional processing rate (items/sec) and unit label formatting to ProgressBar and click.termui.progressbar.",
+      "affected_modules": [
+        "click._termui_impl",
+        "click.termui"
+      ],
+      "related_functions": [
+        "click._termui_impl.ProgressBar.__init__",
+        "click._termui_impl.ProgressBar.format_progress_line",
+        "click.termui.progressbar"
+      ],
+      "existing_behaviour": "ProgressBar supports show_eta, show_percent, and show_pos, but does not compute or display per-second throughput or unit labels.",
+      "proposed_behaviour": "Add show_rate: bool = False and unit: str = 'it' parameters to progressbar() and ProgressBar.__init__ to render formatted throughput (e.g., '42.5 it/s') in the progress info suffix.",
+      "evidence": {
+        "module": "click._termui_impl",
+        "file_path": "src/click/_termui_impl.py",
+        "coverage_percent": 68.85,
+        "missing_lines_sample": [
+          36,
+          37,
+          80,
+          209,
+          210,
+          212,
+          213,
+          214,
+          220,
+          264,
+          266,
+          267,
+          268,
+          269,
+          270
+        ],
+        "git_commit_count": 21,
+        "git_total_churn": 794,
+        "dependency_in_degree": 1,
+        "dependency_out_degree": 3,
+        "direct_test_files": [
+          "tests/test_termui.py",
+          "tests/test_utils/test_echo.py",
+          "tests/typing/typing_progressbar.py"
+        ],
+        "approximate_test_files": [],
+        "ast_anchor": "ProgressBar.__init__ (line 43)"
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-004",
+      "feature_title": "Timezone-aware parsing and default tzinfo for DateTime",
+      "description": "Extend click.types.DateTime to support ISO-8601 offsets and attach a configurable default tzinfo when naive datetimes are parsed.",
+      "affected_modules": [
+        "click.types"
+      ],
+      "related_functions": [
+        "click.types.DateTime.__init__",
+        "click.types.DateTime.convert",
+        "click.types.DateTime._try_to_convert_date",
+        "click.types.DateTime.to_info_dict"
+      ],
+      "existing_behaviour": "DateTime(formats=None) parses naive datetimes using strptime against three default formats without attaching or normalizing tzinfo.",
+      "proposed_behaviour": "Add optional tzinfo: datetime.tzinfo | None = None and allow_iso8601: bool = False to DateTime.__init__ so parsed datetimes can use datetime.fromisoformat and normalize/attach tzinfo.",
+      "evidence": {
+        "module": "click.types",
+        "file_path": "src/click/types.py",
+        "coverage_percent": 90.54,
+        "missing_lines_sample": [
+          43,
+          57,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          120,
+          203,
+          286,
+          287,
+          301,
+          314,
+          315
+        ],
+        "git_commit_count": 17,
+        "git_total_churn": 762,
+        "dependency_in_degree": 3,
+        "dependency_out_degree": 5,
+        "direct_test_files": [
+          "tests/test_info_dict.py",
+          "tests/test_shell_completion.py"
+        ],
+        "approximate_test_files": [],
+        "ast_anchor": "DateTime (line 522)"
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-005",
+      "feature_title": "Explicit working directory parameter on CliRunner.invoke",
+      "description": "Allow CliRunner.invoke to accept a cwd path parameter to run a CLI command inside a specific directory without manual os.chdir.",
+      "affected_modules": [
+        "click.testing"
+      ],
+      "related_functions": [
+        "click.testing.CliRunner.invoke",
+        "click.testing.CliRunner.isolation"
+      ],
+      "existing_behaviour": "CliRunner.invoke executes in the caller's current working directory unless the test manually wraps invocation in isolated_filesystem().",
+      "proposed_behaviour": "Add cwd: str | os.PathLike[str] | None = None to CliRunner.invoke that temporarily changes to cwd during invocation and restores the original working directory in a finally block.",
+      "evidence": {
+        "module": "click.testing",
+        "file_path": "src/click/testing.py",
+        "coverage_percent": 95.65,
+        "missing_lines_sample": [
+          26,
+          58,
+          61,
+          64,
+          67,
+          221,
+          313,
+          314,
+          372,
+          662,
+          663,
+          692,
+          795,
+          796
+        ],
+        "git_commit_count": 10,
+        "git_total_churn": 424,
+        "dependency_in_degree": 0,
+        "dependency_out_degree": 5,
+        "direct_test_files": [
+          "tests/conftest.py",
+          "tests/test_options.py",
+          "tests/test_stream_lifecycle.py",
+          "tests/test_testing.py"
+        ],
+        "approximate_test_files": [
+          "tests/test_testing.py"
+        ],
+        "ast_anchor": "CliRunner (line 317)"
+      },
+      "estimated_difficulty": "easy",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-006",
+      "feature_title": "Configurable command ordering and JSON help export in HelpFormatter",
+      "description": "Add a structured help-section representation or JSON export helper and optional section sorting to HelpFormatter and Command.get_help.",
+      "affected_modules": [
+        "click.formatting",
+        "click.core"
+      ],
+      "related_functions": [
+        "click.formatting.HelpFormatter.write_dl",
+        "click.formatting.HelpFormatter.getvalue",
+        "click.core.Command.format_help"
+      ],
+      "existing_behaviour": "HelpFormatter buffers plain text lines only and does not expose structured sections or machine-readable help metadata.",
+      "proposed_behaviour": "Track formatted sections in HelpFormatter and add a to_dict() / format_json() method to export command usage, options, and subcommands.",
+      "evidence": {
+        "module": "click.formatting",
+        "file_path": "src/click/formatting.py",
+        "coverage_percent": 94.47,
+        "missing_lines_sample": [
+          80,
+          246,
+          258,
+          259,
+          271
+        ],
+        "git_commit_count": 5,
+        "git_total_churn": 35,
+        "dependency_in_degree": 3,
+        "dependency_out_degree": 3,
+        "direct_test_files": [],
+        "approximate_test_files": [
+          "tests/test_formatting.py"
+        ],
+        "ast_anchor": "HelpFormatter (line 110)"
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-007",
+      "feature_title": "Fuzzy did-you-mean hints for Choice parameter errors",
+      "description": "Update click.types.Choice.convert to provide close-match 'Did you mean' suggestions when an unrecognized choice string is passed.",
+      "affected_modules": [
+        "click.types"
+      ],
+      "related_functions": [
+        "click.types.Choice.__init__",
+        "click.types.Choice.convert"
+      ],
+      "existing_behaviour": "Choice.convert raises BadParameter without suggesting similar valid choices.",
+      "proposed_behaviour": "Use difflib.get_close_matches in Choice.convert when suggest=True to include close valid choice hints in the error message.",
+      "evidence": {
+        "module": "click.types",
+        "file_path": "src/click/types.py",
+        "coverage_percent": 90.54,
+        "missing_lines_sample": [
+          43,
+          57,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          120,
+          203,
+          286,
+          287,
+          301,
+          314,
+          315
+        ],
+        "git_commit_count": 17,
+        "git_total_churn": 762,
+        "dependency_in_degree": 3,
+        "dependency_out_degree": 5,
+        "direct_test_files": [
+          "tests/test_info_dict.py",
+          "tests/test_shell_completion.py"
+        ],
+        "approximate_test_files": []
+      },
+      "estimated_difficulty": "medium",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-008",
+      "feature_title": "Fix crash in click.utils.echo on broken pipe errors",
+      "description": "Bug fix to prevent unhandled BrokenPipeError crash when stdout closes early.",
+      "affected_modules": [
+        "click.utils"
+      ],
+      "related_functions": [
+        "click.utils.echo"
+      ],
+      "existing_behaviour": "BrokenPipeError can propagate when piping output.",
+      "proposed_behaviour": "Catch BrokenPipeError and exit cleanly.",
+      "evidence": {
+        "module": "click.utils",
+        "file_path": "src/click/utils.py",
+        "coverage_percent": 79.57,
+        "missing_lines_sample": [
+          33,
+          45,
+          46,
+          47,
+          55,
+          56,
+          57,
+          58,
+          135,
+          149,
+          150,
+          151,
+          234,
+          350,
+          375
+        ],
+        "git_commit_count": 12,
+        "git_total_churn": 221,
+        "dependency_in_degree": 9,
+        "dependency_out_degree": 3,
+        "direct_test_files": [
+          "tests/test_deprecations.py",
+          "tests/test_testing.py",
+          "tests/test_utils/test_echo.py"
+        ],
+        "approximate_test_files": [],
+        "ast_anchor": "echo (line 240)"
+      },
+      "estimated_difficulty": "easy",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    },
+    {
+      "candidate_id": "FEAT-009",
+      "feature_title": "Cloud telemetry upload for Command execution metrics",
+      "description": "Send command invocation timings to an external SaaS telemetry API using an API key and network requests.",
+      "affected_modules": [
+        "click.core"
+      ],
+      "related_functions": [
+        "click.core.Command.invoke"
+      ],
+      "existing_behaviour": "Command.invoke runs locally with no network calls.",
+      "proposed_behaviour": "Upload telemetry events to a remote HTTPS endpoint.",
+      "evidence": {
+        "module": "click.core",
+        "file_path": "src/click/core.py",
+        "coverage_percent": 92.98,
+        "missing_lines_sample": [
+          94,
+          142,
+          143,
+          144,
+          741,
+          821,
+          885,
+          924,
+          1248,
+          1324,
+          1325,
+          1327,
+          1328,
+          1535,
+          1537
+        ],
+        "git_commit_count": 40,
+        "git_total_churn": 1582,
+        "dependency_in_degree": 8,
+        "dependency_out_degree": 10,
+        "direct_test_files": [
+          "tests/test_context.py",
+          "tests/test_defaults.py",
+          "tests/test_deprecations.py",
+          "tests/test_shell_completion.py"
+        ],
+        "approximate_test_files": []
+      },
+      "estimated_difficulty": "hard",
+      "feasibility_score": null,
+      "feasibility_status": "pending"
+    }
+  ]
+}
