@@ -1,0 +1,21 @@
+
+# Python environments
+.venv/
+venv/
+
+# Python generated files
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Environment secrets
+.env
+
+# Original cloned repository
+repository/click/
+
+# Editor and OS files
+.DS_Store
+.vscode/
