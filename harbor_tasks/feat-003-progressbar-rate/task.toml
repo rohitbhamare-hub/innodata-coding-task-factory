@@ -1,0 +1,16 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click/_termui_impl.py", "/app/src/click/termui.py"]
+
+[task]
+name = "innodata/feat-003-progressbar-rate"
+version = "1.0.0"
+description = "Add optional throughput rate and unit formatting to Click progress bars."
+authors = [{ name = "Innodata Coding Task Factory" }]
+keywords = ["click", "python", "progressbar", "throughput", "rate"]
+
+[metadata]
+difficulty = "medium"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

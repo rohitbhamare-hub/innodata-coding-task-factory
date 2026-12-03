@@ -1,0 +1,16 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click/types.py"]
+
+[task]
+name = "innodata/feat-001-choice-suggestions"
+version = "1.0.0"
+description = "Add optional close-match suggestions for invalid Click Choice values."
+authors = [{ name = "Innodata Coding Task Factory" }]
+keywords = ["click", "python", "choice", "suggestions"]
+
+[metadata]
+difficulty = "medium"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
