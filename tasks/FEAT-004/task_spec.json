@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-004",
+  "title": "Timezone-aware parsing and default tzinfo for DateTime",
+  "difficulty": "medium",
+  "baseline": {
+    "repository": "pallets/click",
+    "version": "8.5.1",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "scope": {
+    "affected_modules": [
+      "click.types"
+    ],
+    "target_files": [
+      "src/click/types.py"
+    ],
+    "related_symbols": [
+      "click.types.DateTimeInfoDict",
+      "click.types.DateTime.__init__",
+      "click.types.DateTime._try_to_convert_date",
+      "click.types.DateTime._apply_tzinfo",
+      "click.types.DateTime.convert",
+      "click.types.DateTime.get_metavar",
+      "click.types.DateTime.to_info_dict"
+    ],
+    "upstream_regression_tests": [
+      "tests/test_basic.py::test_datetime_argument_optional_metavar",
+      "tests/test_basic.py::test_datetime_option_default",
+      "tests/test_basic.py::test_datetime_option_custom",
+      "tests/test_info_dict.py::test_parameter",
+      "tests/test_imports.py::test_light_imports"
+    ]
+  },
+  "design_decisions": {
+    "api_signature": "DateTime(formats=None, tzinfo=None, allow_iso8601=False)",
+    "parse_order": "configured_formats_before_iso8601",
+    "tzinfo_policy": "attach_to_naive_only_preserve_aware_offsets",
+    "python_310_z_suffix": "replace_trailing_Z_or_z_with_+00:00",
+    "metavar_when_iso8601": "[<formats>|ISO-8601]",
+    "to_info_dict_policy": "omit_tzinfo_completely_and_include_allow_iso8601_only_when_true"
+  },
+  "constraints": [
+    "Preserve exact baseline parsing, metavar, error message, and to_info_dict() when tzinfo=None and allow_iso8601=False.",
+    "Never serialize raw tzinfo objects in to_info_dict().",
+    "Maintain Python 3.10 compatibility for trailing Z/z ISO-8601 timestamps.",
+    "Emit zero warnings under filterwarnings=['error']."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-004-1",
+      "summary": "Add tzinfo: tzinfo | None = None and allow_iso8601: bool = False to DateTime.__init__.",
+      "acceptance_criteria": [
+        "DateTime() defaults self.tzinfo to None and self.allow_iso8601 to False.",
+        "Explicit tzinfo and allow_iso8601 values are stored and default behaviour is preserved."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.__init__"
+      ]
+    },
+    {
+      "id": "REQ-004-2",
+      "summary": "Attach configured tzinfo only to naive parsed datetimes while preserving existing offsets on aware datetimes.",
+      "acceptance_criteria": [
+        "Naive parsed datetimes get dt.replace(tzinfo=self.tzinfo) when self.tzinfo is not None.",
+        "Already-aware parsed datetimes (e.g., via %z or ISO-8601 offset) retain their original offset."
+      ],
+      "target_symbols": [
+        "click.types.DateTime._apply_tzinfo",
+        "click.types.DateTime.convert"
+      ]
+    },
+    {
+      "id": "REQ-004-3",
+      "summary": "Apply identical tzinfo attach/preserve rules to datetime instances passed directly to convert().",
+      "acceptance_criteria": [
+        "Direct naive datetime returns dt.replace(tzinfo=self.tzinfo) when tzinfo is configured.",
+        "Direct aware datetime preserves its existing offset; when tzinfo=None, direct datetime is returned unchanged."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.convert",
+        "click.types.DateTime._apply_tzinfo"
+      ]
+    },
+    {
+      "id": "REQ-004-4",
+      "summary": "Try configured formats in self.formats before attempting ISO-8601 parsing.",
+      "acceptance_criteria": [
+        "Configured formats in self.formats are attempted via _try_to_convert_date before datetime.fromisoformat.",
+        "Ambiguous inputs matching a configured format use that format rather than ISO-8601."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.convert",
+        "click.types.DateTime._try_to_convert_date"
+      ]
+    },
+    {
+      "id": "REQ-004-5",
+      "summary": "Support ISO-8601 fallback when allow_iso8601=True including Python 3.10-compatible trailing Z/z.",
+      "acceptance_criteria": [
+        "With allow_iso8601=True, ISO-8601 strings including offsets and trailing 'Z'/'z' parse cleanly.",
+        "Invalid strings and non-string values fail with BadParameter via self.fail()."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.convert"
+      ]
+    },
+    {
+      "id": "REQ-004-6",
+      "summary": "Update get_metavar() and error message when allow_iso8601=True while preserving originals when disabled.",
+      "acceptance_criteria": [
+        "When allow_iso8601=True, get_metavar() appends '|ISO-8601' inside brackets and error text mentions ISO-8601.",
+        "When allow_iso8601=False, get_metavar() and error text match baseline exactly."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.get_metavar",
+        "click.types.DateTime.convert"
+      ]
+    },
+    {
+      "id": "REQ-004-7",
+      "summary": "Omit tzinfo from to_info_dict() and include allow_iso8601 only when True.",
+      "acceptance_criteria": [
+        "DateTime.to_info_dict() never includes 'tzinfo', even when self.tzinfo is set.",
+        "Includes 'allow_iso8601': True only when self.allow_iso8601 is True; otherwise matches baseline exactly."
+      ],
+      "target_symbols": [
+        "click.types.DateTime.to_info_dict",
+        "click.types.DateTimeInfoDict"
+      ]
+    }
+  ],
+  "non_goals": [
+    "Do not convert aware datetimes into self.tzinfo via astimezone().",
+    "Do not serialize tzinfo in to_info_dict()."
+  ]
+}

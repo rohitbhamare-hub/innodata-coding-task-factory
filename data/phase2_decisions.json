@@ -1,0 +1,617 @@
+{
+  "schema_version": "1.0",
+  "baseline": {
+    "repository": "pallets/click",
+    "version": "8.5.1",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "selected_features": [
+    "FEAT-001",
+    "FEAT-002",
+    "FEAT-003",
+    "FEAT-004"
+  ],
+  "excluded_features": {
+    "FEAT-005": "Excluded: Click 8.5.0 deprecated process-wide CWD mutation (CliRunner.isolated_filesystem) as non-thread-safe.",
+    "FEAT-006": "Reserve candidate outside current Phase 2 implementation scope.",
+    "FEAT-007": "Duplicate of FEAT-001 removed in Phase 1 deduplication."
+  },
+  "implementation_order": [
+    "FEAT-003",
+    "FEAT-001",
+    "FEAT-004",
+    "FEAT-002"
+  ],
+  "features": {
+    "FEAT-001": {
+      "slug": "feat_001",
+      "feature_test_file": "tasks/FEAT-001/tests/test_feat_001_feature.py",
+      "worktree_test_relpath": "tests/test_types/test_feat_001_feature.py",
+      "affected_modules": [
+        "click.types",
+        "click.exceptions"
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "related_symbols": [
+        "click.types.ChoiceInfoDict",
+        "click.types.Choice.__init__",
+        "click.types.Choice.get_invalid_choice_message",
+        "click.types.Choice.to_info_dict",
+        "click.types.Choice.normalize_choice",
+        "click.types.Choice._normalized_mapping",
+        "click.exceptions._format_possibilities"
+      ],
+      "upstream_regression_tests": [
+        "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+        "tests/test_basic.py::test_choice_option",
+        "tests/test_basic.py::test_choice_argument",
+        "tests/test_basic.py::test_choice_argument_enum",
+        "tests/test_basic.py::test_choice_argument_custom_type",
+        "tests/test_basic.py::test_choice_argument_none",
+        "tests/test_basic.py::test_choice_argument_optional_metavar",
+        "tests/test_normalization.py::test_choice_normalization",
+        "tests/test_info_dict.py::test_parameter",
+        "tests/test_imports.py::test_light_imports"
+      ],
+      "design_decisions": {
+        "api_signature": "Choice(choices, case_sensitive=True, suggest_on_error=False)",
+        "lazy_difflib_import": true,
+        "match_against": "normalized_mapping_keys_mapped_back_to_original_display_values",
+        "formatter_helper": "click.exceptions._format_possibilities",
+        "to_info_dict_policy": "include_suggest_on_error_only_when_true"
+      },
+      "constraints": [
+        "Preserve exact baseline error messages when suggest_on_error=False or no close matches exist.",
+        "Preserve default to_info_dict() output when suggest_on_error=False.",
+        "Do not import difflib at module top level (tests/test_imports.py::test_light_imports).",
+        "Emit zero warnings under filterwarnings=['error']."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-001-1",
+          "summary": "Add suggest_on_error: bool = False parameter to Choice.__init__.",
+          "acceptance_criteria": [
+            "Choice(choices) defaults self.suggest_on_error to False.",
+            "Choice(choices, suggest_on_error=True) sets self.suggest_on_error to True."
+          ],
+          "target_symbols": [
+            "click.types.Choice.__init__"
+          ],
+          "regression_tests": [
+            "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+            "tests/test_basic.py::test_choice_option"
+          ]
+        },
+        {
+          "id": "REQ-001-2",
+          "summary": "Preserve exact original error messages when disabled or when no close matches exist.",
+          "acceptance_criteria": [
+            "With suggest_on_error=False, get_invalid_choice_message returns baseline singular/plural text without hints.",
+            "With suggest_on_error=True and no close matches (or empty choices), get_invalid_choice_message returns baseline text with no trailing space."
+          ],
+          "target_symbols": [
+            "click.types.Choice.get_invalid_choice_message"
+          ],
+          "regression_tests": [
+            "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+            "tests/test_basic.py::test_choice_option",
+            "tests/test_basic.py::test_choice_argument",
+            "tests/test_basic.py::test_choice_argument_optional_metavar"
+          ]
+        },
+        {
+          "id": "REQ-001-3",
+          "summary": "Compute close matches in Choice.get_invalid_choice_message against normalized keys and format original display values.",
+          "acceptance_criteria": [
+            "Normalize invalid input via normalize_choice(value, ctx).",
+            "Compare normalized input against normalized keys of the choice mapping.",
+            "Map matched normalized keys back to original choice display values before formatting.",
+            "Append _format_possibilities(display_matches) separated by a single space."
+          ],
+          "target_symbols": [
+            "click.types.Choice.get_invalid_choice_message",
+            "click.exceptions._format_possibilities"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-001-4",
+          "summary": "Preserve case sensitivity, Enum choices, custom choice objects, and ctx.token_normalize_func.",
+          "acceptance_criteria": [
+            "case_sensitive=False matches case-insensitively and displays original choice casing.",
+            "Enum choices use choice.name for display; custom objects use str(choice).",
+            "ctx.token_normalize_func is applied during matching."
+          ],
+          "target_symbols": [
+            "click.types.Choice.normalize_choice",
+            "click.types.Choice.get_invalid_choice_message"
+          ],
+          "regression_tests": [
+            "tests/test_basic.py::test_choice_argument_enum",
+            "tests/test_basic.py::test_choice_argument_custom_type",
+            "tests/test_basic.py::test_choice_argument_none",
+            "tests/test_normalization.py::test_choice_normalization"
+          ]
+        },
+        {
+          "id": "REQ-001-5",
+          "summary": "Include suggest_on_error in to_info_dict() only when True and preserve default metadata.",
+          "acceptance_criteria": [
+            "Choice(('a', 'b')).to_info_dict() omits 'suggest_on_error'.",
+            "Choice(('a', 'b'), suggest_on_error=True).to_info_dict() includes 'suggest_on_error': True."
+          ],
+          "target_symbols": [
+            "click.types.Choice.to_info_dict",
+            "click.types.ChoiceInfoDict"
+          ],
+          "regression_tests": [
+            "tests/test_info_dict.py::test_parameter"
+          ]
+        },
+        {
+          "id": "REQ-001-6",
+          "summary": "Lazily import difflib inside get_invalid_choice_message() to preserve lightweight Click imports.",
+          "acceptance_criteria": [
+            "Importing click does not load difflib into sys.modules.",
+            "difflib is imported only when get_invalid_choice_message runs with suggest_on_error=True."
+          ],
+          "target_symbols": [
+            "click.types.Choice.get_invalid_choice_message"
+          ],
+          "regression_tests": [
+            "tests/test_imports.py::test_light_imports"
+          ]
+        }
+      ],
+      "non_goals": [
+        "Do not enable suggest_on_error by default.",
+        "Do not modify Choice.shell_complete, Choice.get_metavar, or Choice.get_missing_message."
+      ]
+    },
+    "FEAT-002": {
+      "slug": "feat_002",
+      "feature_test_file": "tasks/FEAT-002/tests/test_feat_002_feature.py",
+      "worktree_test_relpath": "tests/test_feat_002_feature.py",
+      "affected_modules": [
+        "click.core",
+        "click.decorators"
+      ],
+      "target_files": [
+        "src/click/core.py"
+      ],
+      "related_symbols": [
+        "click.core.Group.__init__",
+        "click.core.Group.add_command",
+        "click.core.Group.command",
+        "click.core.Group.group",
+        "click.core.Group.get_command",
+        "click.core.Group.list_commands",
+        "click.core.Group.format_commands",
+        "click.core.Group.resolve_command",
+        "click.core.Group.shell_complete",
+        "click.core.Group.to_info_dict",
+        "click.core._complete_visible_commands"
+      ],
+      "upstream_regression_tests": [
+        "tests/test_commands.py::test_auto_shorthelp",
+        "tests/test_commands.py::test_invoked_subcommand",
+        "tests/test_commands.py::test_aliased_command_canonical_name",
+        "tests/test_commands.py::test_group_add_command_name",
+        "tests/test_commands.py::test_unknown_command",
+        "tests/test_commands.py::test_suggest_possible_commands",
+        "tests/test_command_decorators.py::test_custom_command_no_parens",
+        "tests/test_command_decorators.py::test_group_no_parens",
+        "tests/test_chain.py::test_basic_chaining",
+        "tests/test_chain.py::test_chaining_help",
+        "tests/test_chain.py::test_chaining_with_options",
+        "tests/test_chain.py::test_chaining_with_arguments",
+        "tests/test_normalization.py::test_command_normalization",
+        "tests/test_shell_completion.py::test_group",
+        "tests/test_shell_completion.py::test_nested_group",
+        "tests/test_shell_completion.py::test_chained",
+        "tests/test_info_dict.py::test_command",
+        "tests/test_formatting.py::test_formatting_usage_error_nested"
+      ],
+      "design_decisions": {
+        "api_signature": "Group.add_command(cmd, name=None, aliases=None)",
+        "storage": "Group._aliases dict mapping alias -> canonical_name",
+        "resolve_command_returns": "canonical_name",
+        "help_display_format": "canonical (alias1, alias2)",
+        "collision_policy": "atomic_prevalidation_raise_ValueError",
+        "to_info_dict_policy": "canonical_only"
+      },
+      "constraints": [
+        "Group.commands and list_commands() must contain canonical names only.",
+        "Failed add_command validation must never partially mutate Group.commands or Group._aliases.",
+        "Preserve no-parentheses @grp.command and @grp.group decorator support.",
+        "Exclude hidden commands from help and shell completion.",
+        "Emit zero warnings under filterwarnings=['error']."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-002-1",
+          "summary": "Initialize Group._aliases and keep Group.commands and list_commands() canonical-only.",
+          "acceptance_criteria": [
+            "Group.__init__ initializes self._aliases as an empty dict[str, str].",
+            "Registering aliases never inserts alias keys into self.commands or list_commands()."
+          ],
+          "target_symbols": [
+            "click.core.Group.__init__",
+            "click.core.Group.list_commands"
+          ],
+          "regression_tests": [
+            "tests/test_info_dict.py::test_command"
+          ]
+        },
+        {
+          "id": "REQ-002-2",
+          "summary": "Support aliases on Group.add_command with atomic collision, duplicate canonical, self-alias, duplicate alias, and empty-alias rejection.",
+          "acceptance_criteria": [
+            "Group.add_command(cmd, name=None, aliases=None) stores validated aliases in self._aliases[alias] = name.",
+            "Rejects duplicate canonical name already in self.commands or self._aliases with ValueError.",
+            "Rejects any alias colliding with self.commands, self._aliases, canonical name, duplicates in aliases, or empty/whitespace aliases with ValueError.",
+            "Validates all names before mutating self.commands or self._aliases so failed calls leave group state unchanged."
+          ],
+          "target_symbols": [
+            "click.core.Group.add_command"
+          ],
+          "regression_tests": [
+            "tests/test_commands.py::test_group_add_command_name"
+          ]
+        },
+        {
+          "id": "REQ-002-3",
+          "summary": "Support aliases in Group.command() and Group.group() decorators while preserving no-parens usage.",
+          "acceptance_criteria": [
+            "@grp.command(aliases=[...]) and @grp.group(aliases=[...]) register aliases without passing aliases to Command.__init__.",
+            "@grp.command and @grp.group without parentheses continue to work."
+          ],
+          "target_symbols": [
+            "click.core.Group.command",
+            "click.core.Group.group"
+          ],
+          "regression_tests": [
+            "tests/test_command_decorators.py::test_custom_command_no_parens",
+            "tests/test_command_decorators.py::test_group_no_parens"
+          ]
+        },
+        {
+          "id": "REQ-002-4",
+          "summary": "Resolve and invoke aliases via get_command() and invoke() across regular, nested, and chained groups.",
+          "acceptance_criteria": [
+            "Group.get_command(ctx, alias) returns the Command mapped from self._aliases[alias].",
+            "Invoking via alias works for single commands, nested subgroups, and chain=True groups."
+          ],
+          "target_symbols": [
+            "click.core.Group.get_command",
+            "click.core.Group.invoke"
+          ],
+          "regression_tests": [
+            "tests/test_chain.py::test_basic_chaining",
+            "tests/test_chain.py::test_chaining_with_options",
+            "tests/test_chain.py::test_chaining_with_arguments"
+          ]
+        },
+        {
+          "id": "REQ-002-5",
+          "summary": "Return canonical name in resolve_command(), support token normalization, and suggest aliases on NoSuchCommand.",
+          "acceptance_criteria": [
+            "Group.resolve_command returns the canonical command name so ctx.invoked_subcommand and sub_ctx.info_name are canonical.",
+            "Token normalization (ctx.token_normalize_func) resolves normalized aliases.",
+            "NoSuchCommand possibilities include both canonical commands and registered aliases."
+          ],
+          "target_symbols": [
+            "click.core.Group.resolve_command"
+          ],
+          "regression_tests": [
+            "tests/test_commands.py::test_invoked_subcommand",
+            "tests/test_commands.py::test_aliased_command_canonical_name",
+            "tests/test_commands.py::test_unknown_command",
+            "tests/test_commands.py::test_suggest_possible_commands",
+            "tests/test_normalization.py::test_command_normalization"
+          ]
+        },
+        {
+          "id": "REQ-002-6",
+          "summary": "Display aliases beside canonical names in Group.format_commands() and exclude hidden commands.",
+          "acceptance_criteria": [
+            "Visible commands with aliases render as 'canonical (alias1, alias2)' in help output.",
+            "Column-width limit accounts for full formatted label including aliases.",
+            "Commands without aliases render unchanged; hidden commands are omitted."
+          ],
+          "target_symbols": [
+            "click.core.Group.format_commands"
+          ],
+          "regression_tests": [
+            "tests/test_commands.py::test_auto_shorthelp",
+            "tests/test_chain.py::test_chaining_help",
+            "tests/test_formatting.py::test_formatting_usage_error_nested"
+          ]
+        },
+        {
+          "id": "REQ-002-7",
+          "summary": "Include non-hidden aliases in shell completion and keep to_info_dict() canonical-only.",
+          "acceptance_criteria": [
+            "Group.shell_complete returns CompletionItems for matching non-hidden aliases and canonical commands.",
+            "Hidden commands' aliases are excluded from shell completion.",
+            "Group.to_info_dict(ctx)['commands'] contains canonical names only."
+          ],
+          "target_symbols": [
+            "click.core.Group.shell_complete",
+            "click.core.Group.to_info_dict"
+          ],
+          "regression_tests": [
+            "tests/test_shell_completion.py::test_group",
+            "tests/test_shell_completion.py::test_nested_group",
+            "tests/test_shell_completion.py::test_chained",
+            "tests/test_info_dict.py::test_command"
+          ]
+        }
+      ],
+      "non_goals": [
+        "Do not add an aliases parameter to top-level click.Command or @click.command.",
+        "Do not expose _aliases in Group.to_info_dict()."
+      ]
+    },
+    "FEAT-003": {
+      "slug": "feat_003",
+      "feature_test_file": "tasks/FEAT-003/tests/test_feat_003_feature.py",
+      "worktree_test_relpath": "tests/test_feat_003_feature.py",
+      "affected_modules": [
+        "click._termui_impl",
+        "click.termui"
+      ],
+      "target_files": [
+        "src/click/_termui_impl.py",
+        "src/click/termui.py"
+      ],
+      "related_symbols": [
+        "click._termui_impl.ProgressBar.__init__",
+        "click._termui_impl.ProgressBar.format_rate",
+        "click._termui_impl.ProgressBar.format_progress_line",
+        "click._termui_impl.ProgressBar.format_pos",
+        "click.termui.progressbar"
+      ],
+      "upstream_regression_tests": [
+        "tests/test_termui.py::test_progressbar_format_pos",
+        "tests/test_termui.py::test_progressbar_format_progress_line",
+        "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+        "tests/test_termui.py::test_progressbar_update",
+        "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+        "tests/test_termui.py::test_progressbar_lands_on_final_position",
+        "tests/test_termui.py::test_progressbar_yields_all_items"
+      ],
+      "design_decisions": {
+        "api_signature": "progressbar(..., show_rate=False, unit='it')",
+        "rate_formula": "pos / (time.time() - start)",
+        "precision": "one_decimal_place",
+        "zero_or_nonpositive_elapsed": "empty_string",
+        "visible_after_completion": true,
+        "info_bits_order": "pos, pct, eta, rate, item_show_func"
+      },
+      "constraints": [
+        "Update both @t.overload signatures and concrete implementation of click.termui.progressbar.",
+        "Preserve exact format_pos() and default format_progress_line() output when show_rate=False.",
+        "Avoid ZeroDivisionError when pos <= 0 or elapsed <= 0.",
+        "Emit zero warnings under filterwarnings=['error']."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-003-1",
+          "summary": "Add show_rate: bool = False and unit: str = 'it' to ProgressBar.__init__ and progressbar() overloads/impl.",
+          "acceptance_criteria": [
+            "ProgressBar.__init__ accepts and stores self.show_rate and self.unit.",
+            "click.termui.progressbar accepts and forwards show_rate and unit in both overloads and implementation."
+          ],
+          "target_symbols": [
+            "click._termui_impl.ProgressBar.__init__",
+            "click.termui.progressbar"
+          ],
+          "regression_tests": [
+            "tests/test_termui.py::test_progressbar_yields_all_items"
+          ]
+        },
+        {
+          "id": "REQ-003-2",
+          "summary": "Compute cumulative throughput safely in ProgressBar.format_rate() with one decimal place.",
+          "acceptance_criteria": [
+            "Returns '' without error when self.pos <= 0 or (time.time() - self.start) <= 0.",
+            "Returns f'{rate:.1f} {self.unit}/s' (e.g., '2.5 it/s') when pos > 0 and elapsed > 0."
+          ],
+          "target_symbols": [
+            "click._termui_impl.ProgressBar.format_rate"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-003-3",
+          "summary": "Include rate in format_progress_line() before item_show_func and keep valid rate visible after completion.",
+          "acceptance_criteria": [
+            "Appends format_rate() to info_bits when show_rate=True and rate string is non-empty.",
+            "Rate appears before item_show_func output and remains rendered when finished=True if valid.",
+            "Works for both determinate and indeterminate (length=None) progress bars and custom units."
+          ],
+          "target_symbols": [
+            "click._termui_impl.ProgressBar.format_progress_line"
+          ],
+          "regression_tests": [
+            "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+            "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+            "tests/test_termui.py::test_progressbar_lands_on_final_position"
+          ]
+        },
+        {
+          "id": "REQ-003-4",
+          "summary": "Preserve existing position formatting and default output when show_rate=False.",
+          "acceptance_criteria": [
+            "format_pos() output is unchanged regardless of unit.",
+            "With show_rate=False, format_progress_line() output matches baseline byte-for-byte."
+          ],
+          "target_symbols": [
+            "click._termui_impl.ProgressBar.format_pos",
+            "click._termui_impl.ProgressBar.format_progress_line"
+          ],
+          "regression_tests": [
+            "tests/test_termui.py::test_progressbar_format_pos",
+            "tests/test_termui.py::test_progressbar_format_progress_line",
+            "tests/test_termui.py::test_progressbar_update"
+          ]
+        }
+      ],
+      "non_goals": [
+        "Do not replace cumulative throughput with sliding-window rate.",
+        "Do not auto-scale units or modify format_pos()."
+      ]
+    },
+    "FEAT-004": {
+      "slug": "feat_004",
+      "feature_test_file": "tasks/FEAT-004/tests/test_feat_004_feature.py",
+      "worktree_test_relpath": "tests/test_types/test_feat_004_feature.py",
+      "affected_modules": [
+        "click.types"
+      ],
+      "target_files": [
+        "src/click/types.py"
+      ],
+      "related_symbols": [
+        "click.types.DateTimeInfoDict",
+        "click.types.DateTime.__init__",
+        "click.types.DateTime._try_to_convert_date",
+        "click.types.DateTime._apply_tzinfo",
+        "click.types.DateTime.convert",
+        "click.types.DateTime.get_metavar",
+        "click.types.DateTime.to_info_dict"
+      ],
+      "upstream_regression_tests": [
+        "tests/test_basic.py::test_datetime_argument_optional_metavar",
+        "tests/test_basic.py::test_datetime_option_default",
+        "tests/test_basic.py::test_datetime_option_custom",
+        "tests/test_info_dict.py::test_parameter",
+        "tests/test_imports.py::test_light_imports"
+      ],
+      "design_decisions": {
+        "api_signature": "DateTime(formats=None, tzinfo=None, allow_iso8601=False)",
+        "parse_order": "configured_formats_before_iso8601",
+        "tzinfo_policy": "attach_to_naive_only_preserve_aware_offsets",
+        "python_310_z_suffix": "replace_trailing_Z_or_z_with_+00:00",
+        "metavar_when_iso8601": "[<formats>|ISO-8601]",
+        "to_info_dict_policy": "omit_tzinfo_completely_and_include_allow_iso8601_only_when_true"
+      },
+      "constraints": [
+        "Preserve exact baseline parsing, metavar, error message, and to_info_dict() when tzinfo=None and allow_iso8601=False.",
+        "Never serialize raw tzinfo objects in to_info_dict().",
+        "Maintain Python 3.10 compatibility for trailing Z/z ISO-8601 timestamps.",
+        "Emit zero warnings under filterwarnings=['error']."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-004-1",
+          "summary": "Add tzinfo: tzinfo | None = None and allow_iso8601: bool = False to DateTime.__init__.",
+          "acceptance_criteria": [
+            "DateTime() defaults self.tzinfo to None and self.allow_iso8601 to False.",
+            "Explicit tzinfo and allow_iso8601 values are stored and default behaviour is preserved."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.__init__"
+          ],
+          "regression_tests": [
+            "tests/test_basic.py::test_datetime_option_default",
+            "tests/test_basic.py::test_datetime_option_custom",
+            "tests/test_imports.py::test_light_imports"
+          ]
+        },
+        {
+          "id": "REQ-004-2",
+          "summary": "Attach configured tzinfo only to naive parsed datetimes while preserving existing offsets on aware datetimes.",
+          "acceptance_criteria": [
+            "Naive parsed datetimes get dt.replace(tzinfo=self.tzinfo) when self.tzinfo is not None.",
+            "Already-aware parsed datetimes (e.g., via %z or ISO-8601 offset) retain their original offset."
+          ],
+          "target_symbols": [
+            "click.types.DateTime._apply_tzinfo",
+            "click.types.DateTime.convert"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-004-3",
+          "summary": "Apply identical tzinfo attach/preserve rules to datetime instances passed directly to convert().",
+          "acceptance_criteria": [
+            "Direct naive datetime returns dt.replace(tzinfo=self.tzinfo) when tzinfo is configured.",
+            "Direct aware datetime preserves its existing offset; when tzinfo=None, direct datetime is returned unchanged."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.convert",
+            "click.types.DateTime._apply_tzinfo"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-004-4",
+          "summary": "Try configured formats in self.formats before attempting ISO-8601 parsing.",
+          "acceptance_criteria": [
+            "Configured formats in self.formats are attempted via _try_to_convert_date before datetime.fromisoformat.",
+            "Ambiguous inputs matching a configured format use that format rather than ISO-8601."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.convert",
+            "click.types.DateTime._try_to_convert_date"
+          ],
+          "regression_tests": [
+            "tests/test_basic.py::test_datetime_option_default",
+            "tests/test_basic.py::test_datetime_option_custom"
+          ]
+        },
+        {
+          "id": "REQ-004-5",
+          "summary": "Support ISO-8601 fallback when allow_iso8601=True including Python 3.10-compatible trailing Z/z.",
+          "acceptance_criteria": [
+            "With allow_iso8601=True, ISO-8601 strings including offsets and trailing 'Z'/'z' parse cleanly.",
+            "Invalid strings and non-string values fail with BadParameter via self.fail()."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.convert"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-004-6",
+          "summary": "Update get_metavar() and error message when allow_iso8601=True while preserving originals when disabled.",
+          "acceptance_criteria": [
+            "When allow_iso8601=True, get_metavar() appends '|ISO-8601' inside brackets and error text mentions ISO-8601.",
+            "When allow_iso8601=False, get_metavar() and error text match baseline exactly."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.get_metavar",
+            "click.types.DateTime.convert"
+          ],
+          "regression_tests": [
+            "tests/test_basic.py::test_datetime_argument_optional_metavar",
+            "tests/test_basic.py::test_datetime_option_default"
+          ]
+        },
+        {
+          "id": "REQ-004-7",
+          "summary": "Omit tzinfo from to_info_dict() and include allow_iso8601 only when True.",
+          "acceptance_criteria": [
+            "DateTime.to_info_dict() never includes 'tzinfo', even when self.tzinfo is set.",
+            "Includes 'allow_iso8601': True only when self.allow_iso8601 is True; otherwise matches baseline exactly."
+          ],
+          "target_symbols": [
+            "click.types.DateTime.to_info_dict",
+            "click.types.DateTimeInfoDict"
+          ],
+          "regression_tests": [
+            "tests/test_info_dict.py::test_parameter"
+          ]
+        }
+      ],
+      "non_goals": [
+        "Do not convert aware datetimes into self.tzinfo via astimezone().",
+        "Do not serialize tzinfo in to_info_dict()."
+      ]
+    }
+  }
+}

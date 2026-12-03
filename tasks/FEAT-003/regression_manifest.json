@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-003",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_regression_tests": [
+    "tests/test_termui.py::test_progressbar_format_pos",
+    "tests/test_termui.py::test_progressbar_format_progress_line",
+    "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+    "tests/test_termui.py::test_progressbar_update",
+    "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+    "tests/test_termui.py::test_progressbar_lands_on_final_position",
+    "tests/test_termui.py::test_progressbar_yields_all_items"
+  ],
+  "unique_upstream_regression_test_count": 7,
+  "regression_test_files": [
+    "tests/test_termui.py"
+  ],
+  "requirements_regression_map": {
+    "REQ-003-1": [
+      "tests/test_termui.py::test_progressbar_yields_all_items"
+    ],
+    "REQ-003-2": [],
+    "REQ-003-3": [
+      "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+      "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+      "tests/test_termui.py::test_progressbar_lands_on_final_position"
+    ],
+    "REQ-003-4": [
+      "tests/test_termui.py::test_progressbar_format_pos",
+      "tests/test_termui.py::test_progressbar_format_progress_line",
+      "tests/test_termui.py::test_progressbar_update"
+    ]
+  },
+  "dependency_importers": {
+    "click._termui_impl": [
+      "click.termui"
+    ],
+    "click.termui": [
+      "click",
+      "click.core",
+      "click.testing"
+    ]
+  }
+}

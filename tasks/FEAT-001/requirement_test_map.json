@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-001",
+  "spec_file": "tasks/FEAT-001/task_spec.json",
+  "feature_test_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-001/tests/test_feat_001_feature.py",
+  "regression_test_files": [
+    "tests/test_basic.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_types/test_Choice.py"
+  ],
+  "mappings": [
+    {
+      "requirement_id": "REQ-001-1",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled"
+      ],
+      "regression_tests": [
+        "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+        "tests/test_basic.py::test_choice_option"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-001-2",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled",
+        "test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices"
+      ],
+      "regression_tests": [
+        "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+        "tests/test_basic.py::test_choice_option",
+        "tests/test_basic.py::test_choice_argument",
+        "tests/test_basic.py::test_choice_argument_optional_metavar"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-001-3",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches"
+      ],
+      "regression_tests": [],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-001-4",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value",
+        "test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize"
+      ],
+      "regression_tests": [
+        "tests/test_basic.py::test_choice_argument_enum",
+        "tests/test_basic.py::test_choice_argument_custom_type",
+        "tests/test_basic.py::test_choice_argument_none",
+        "tests/test_normalization.py::test_choice_normalization"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-001-5",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict"
+      ],
+      "regression_tests": [
+        "tests/test_info_dict.py::test_parameter"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-001-6",
+      "feature_tests": [
+        "test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import"
+      ],
+      "regression_tests": [
+        "tests/test_imports.py::test_light_imports"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_summary": {
+    "total_requirements": 6,
+    "covered_requirements": 6,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 7,
+    "unique_upstream_regression_test_count": 10
+  }
+}

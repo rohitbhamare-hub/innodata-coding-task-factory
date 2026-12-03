@@ -1,0 +1,64 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-003",
+  "spec_file": "tasks/FEAT-003/task_spec.json",
+  "feature_test_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-003/tests/test_feat_003_feature.py",
+  "regression_test_files": [
+    "tests/test_termui.py"
+  ],
+  "mappings": [
+    {
+      "requirement_id": "REQ-003-1",
+      "feature_tests": [
+        "test_feat_003_feature.py::test_progressbar_show_rate_default_false_preserves_output",
+        "test_feat_003_feature.py::test_progressbar_rate_custom_unit_and_indeterminate_length"
+      ],
+      "regression_tests": [
+        "tests/test_termui.py::test_progressbar_yields_all_items"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-003-2",
+      "feature_tests": [
+        "test_feat_003_feature.py::test_progressbar_format_rate_fake_clock_and_one_decimal",
+        "test_feat_003_feature.py::test_progressbar_format_rate_zero_pos_and_zero_elapsed_guard"
+      ],
+      "regression_tests": [],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-003-3",
+      "feature_tests": [
+        "test_feat_003_feature.py::test_progressbar_rate_custom_unit_and_indeterminate_length",
+        "test_feat_003_feature.py::test_progressbar_rate_visible_after_completion_and_before_item_show_func"
+      ],
+      "regression_tests": [
+        "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+        "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+        "tests/test_termui.py::test_progressbar_lands_on_final_position"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-003-4",
+      "feature_tests": [
+        "test_feat_003_feature.py::test_progressbar_show_rate_default_false_preserves_output",
+        "test_feat_003_feature.py::test_progressbar_format_pos_unchanged_with_custom_unit"
+      ],
+      "regression_tests": [
+        "tests/test_termui.py::test_progressbar_format_pos",
+        "tests/test_termui.py::test_progressbar_format_progress_line",
+        "tests/test_termui.py::test_progressbar_update"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_summary": {
+    "total_requirements": 4,
+    "covered_requirements": 4,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 6,
+    "unique_upstream_regression_test_count": 7
+  }
+}

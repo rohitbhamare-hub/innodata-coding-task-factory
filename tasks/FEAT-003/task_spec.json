@@ -1,0 +1,104 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-003",
+  "title": "Throughput rate and unit formatting in ProgressBar",
+  "difficulty": "medium",
+  "baseline": {
+    "repository": "pallets/click",
+    "version": "8.5.1",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "scope": {
+    "affected_modules": [
+      "click._termui_impl",
+      "click.termui"
+    ],
+    "target_files": [
+      "src/click/_termui_impl.py",
+      "src/click/termui.py"
+    ],
+    "related_symbols": [
+      "click._termui_impl.ProgressBar.__init__",
+      "click._termui_impl.ProgressBar.format_rate",
+      "click._termui_impl.ProgressBar.format_progress_line",
+      "click._termui_impl.ProgressBar.format_pos",
+      "click.termui.progressbar"
+    ],
+    "upstream_regression_tests": [
+      "tests/test_termui.py::test_progressbar_format_pos",
+      "tests/test_termui.py::test_progressbar_format_progress_line",
+      "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+      "tests/test_termui.py::test_progressbar_update",
+      "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+      "tests/test_termui.py::test_progressbar_lands_on_final_position",
+      "tests/test_termui.py::test_progressbar_yields_all_items"
+    ]
+  },
+  "design_decisions": {
+    "api_signature": "progressbar(..., show_rate=False, unit='it')",
+    "rate_formula": "pos / (time.time() - start)",
+    "precision": "one_decimal_place",
+    "zero_or_nonpositive_elapsed": "empty_string",
+    "visible_after_completion": true,
+    "info_bits_order": "pos, pct, eta, rate, item_show_func"
+  },
+  "constraints": [
+    "Update both @t.overload signatures and concrete implementation of click.termui.progressbar.",
+    "Preserve exact format_pos() and default format_progress_line() output when show_rate=False.",
+    "Avoid ZeroDivisionError when pos <= 0 or elapsed <= 0.",
+    "Emit zero warnings under filterwarnings=['error']."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-003-1",
+      "summary": "Add show_rate: bool = False and unit: str = 'it' to ProgressBar.__init__ and progressbar() overloads/impl.",
+      "acceptance_criteria": [
+        "ProgressBar.__init__ accepts and stores self.show_rate and self.unit.",
+        "click.termui.progressbar accepts and forwards show_rate and unit in both overloads and implementation."
+      ],
+      "target_symbols": [
+        "click._termui_impl.ProgressBar.__init__",
+        "click.termui.progressbar"
+      ]
+    },
+    {
+      "id": "REQ-003-2",
+      "summary": "Compute cumulative throughput safely in ProgressBar.format_rate() with one decimal place.",
+      "acceptance_criteria": [
+        "Returns '' without error when self.pos <= 0 or (time.time() - self.start) <= 0.",
+        "Returns f'{rate:.1f} {self.unit}/s' (e.g., '2.5 it/s') when pos > 0 and elapsed > 0."
+      ],
+      "target_symbols": [
+        "click._termui_impl.ProgressBar.format_rate"
+      ]
+    },
+    {
+      "id": "REQ-003-3",
+      "summary": "Include rate in format_progress_line() before item_show_func and keep valid rate visible after completion.",
+      "acceptance_criteria": [
+        "Appends format_rate() to info_bits when show_rate=True and rate string is non-empty.",
+        "Rate appears before item_show_func output and remains rendered when finished=True if valid.",
+        "Works for both determinate and indeterminate (length=None) progress bars and custom units."
+      ],
+      "target_symbols": [
+        "click._termui_impl.ProgressBar.format_progress_line"
+      ]
+    },
+    {
+      "id": "REQ-003-4",
+      "summary": "Preserve existing position formatting and default output when show_rate=False.",
+      "acceptance_criteria": [
+        "format_pos() output is unchanged regardless of unit.",
+        "With show_rate=False, format_progress_line() output matches baseline byte-for-byte."
+      ],
+      "target_symbols": [
+        "click._termui_impl.ProgressBar.format_pos",
+        "click._termui_impl.ProgressBar.format_progress_line"
+      ]
+    }
+  ],
+  "non_goals": [
+    "Do not replace cumulative throughput with sliding-window rate.",
+    "Do not auto-scale units or modify format_pos()."
+  ]
+}

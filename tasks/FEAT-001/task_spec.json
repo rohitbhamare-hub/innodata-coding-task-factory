@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-001",
+  "title": "Close-match suggestions for invalid Choice values",
+  "difficulty": "medium",
+  "baseline": {
+    "repository": "pallets/click",
+    "version": "8.5.1",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "scope": {
+    "affected_modules": [
+      "click.types",
+      "click.exceptions"
+    ],
+    "target_files": [
+      "src/click/types.py"
+    ],
+    "related_symbols": [
+      "click.types.ChoiceInfoDict",
+      "click.types.Choice.__init__",
+      "click.types.Choice.get_invalid_choice_message",
+      "click.types.Choice.to_info_dict",
+      "click.types.Choice.normalize_choice",
+      "click.types.Choice._normalized_mapping",
+      "click.exceptions._format_possibilities"
+    ],
+    "upstream_regression_tests": [
+      "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+      "tests/test_basic.py::test_choice_option",
+      "tests/test_basic.py::test_choice_argument",
+      "tests/test_basic.py::test_choice_argument_enum",
+      "tests/test_basic.py::test_choice_argument_custom_type",
+      "tests/test_basic.py::test_choice_argument_none",
+      "tests/test_basic.py::test_choice_argument_optional_metavar",
+      "tests/test_normalization.py::test_choice_normalization",
+      "tests/test_info_dict.py::test_parameter",
+      "tests/test_imports.py::test_light_imports"
+    ]
+  },
+  "design_decisions": {
+    "api_signature": "Choice(choices, case_sensitive=True, suggest_on_error=False)",
+    "lazy_difflib_import": true,
+    "match_against": "normalized_mapping_keys_mapped_back_to_original_display_values",
+    "formatter_helper": "click.exceptions._format_possibilities",
+    "to_info_dict_policy": "include_suggest_on_error_only_when_true"
+  },
+  "constraints": [
+    "Preserve exact baseline error messages when suggest_on_error=False or no close matches exist.",
+    "Preserve default to_info_dict() output when suggest_on_error=False.",
+    "Do not import difflib at module top level (tests/test_imports.py::test_light_imports).",
+    "Emit zero warnings under filterwarnings=['error']."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-001-1",
+      "summary": "Add suggest_on_error: bool = False parameter to Choice.__init__.",
+      "acceptance_criteria": [
+        "Choice(choices) defaults self.suggest_on_error to False.",
+        "Choice(choices, suggest_on_error=True) sets self.suggest_on_error to True."
+      ],
+      "target_symbols": [
+        "click.types.Choice.__init__"
+      ]
+    },
+    {
+      "id": "REQ-001-2",
+      "summary": "Preserve exact original error messages when disabled or when no close matches exist.",
+      "acceptance_criteria": [
+        "With suggest_on_error=False, get_invalid_choice_message returns baseline singular/plural text without hints.",
+        "With suggest_on_error=True and no close matches (or empty choices), get_invalid_choice_message returns baseline text with no trailing space."
+      ],
+      "target_symbols": [
+        "click.types.Choice.get_invalid_choice_message"
+      ]
+    },
+    {
+      "id": "REQ-001-3",
+      "summary": "Compute close matches in Choice.get_invalid_choice_message against normalized keys and format original display values.",
+      "acceptance_criteria": [
+        "Normalize invalid input via normalize_choice(value, ctx).",
+        "Compare normalized input against normalized keys of the choice mapping.",
+        "Map matched normalized keys back to original choice display values before formatting.",
+        "Append _format_possibilities(display_matches) separated by a single space."
+      ],
+      "target_symbols": [
+        "click.types.Choice.get_invalid_choice_message",
+        "click.exceptions._format_possibilities"
+      ]
+    },
+    {
+      "id": "REQ-001-4",
+      "summary": "Preserve case sensitivity, Enum choices, custom choice objects, and ctx.token_normalize_func.",
+      "acceptance_criteria": [
+        "case_sensitive=False matches case-insensitively and displays original choice casing.",
+        "Enum choices use choice.name for display; custom objects use str(choice).",
+        "ctx.token_normalize_func is applied during matching."
+      ],
+      "target_symbols": [
+        "click.types.Choice.normalize_choice",
+        "click.types.Choice.get_invalid_choice_message"
+      ]
+    },
+    {
+      "id": "REQ-001-5",
+      "summary": "Include suggest_on_error in to_info_dict() only when True and preserve default metadata.",
+      "acceptance_criteria": [
+        "Choice(('a', 'b')).to_info_dict() omits 'suggest_on_error'.",
+        "Choice(('a', 'b'), suggest_on_error=True).to_info_dict() includes 'suggest_on_error': True."
+      ],
+      "target_symbols": [
+        "click.types.Choice.to_info_dict",
+        "click.types.ChoiceInfoDict"
+      ]
+    },
+    {
+      "id": "REQ-001-6",
+      "summary": "Lazily import difflib inside get_invalid_choice_message() to preserve lightweight Click imports.",
+      "acceptance_criteria": [
+        "Importing click does not load difflib into sys.modules.",
+        "difflib is imported only when get_invalid_choice_message runs with suggest_on_error=True."
+      ],
+      "target_symbols": [
+        "click.types.Choice.get_invalid_choice_message"
+      ]
+    }
+  ],
+  "non_goals": [
+    "Do not enable suggest_on_error by default.",
+    "Do not modify Choice.shell_complete, Choice.get_metavar, or Choice.get_missing_message."
+  ]
+}
