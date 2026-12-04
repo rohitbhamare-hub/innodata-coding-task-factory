@@ -1,0 +1,16 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click/core.py"]
+
+[task]
+name = "innodata/feat-002-group-aliases"
+version = "1.0.0"
+description = "Add native command alias support to Click Group."
+authors = [{ name = "Innodata Coding Task Factory" }]
+keywords = ["click", "python", "group", "command", "aliases"]
+
+[metadata]
+difficulty = "medium"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"

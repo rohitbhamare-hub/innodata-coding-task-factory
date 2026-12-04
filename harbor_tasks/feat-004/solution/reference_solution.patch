@@ -1,0 +1,132 @@
+diff --git a/src/click/types.py b/src/click/types.py
+index b6e98a9..c033b31 100644
+--- a/src/click/types.py
++++ b/src/click/types.py
+@@ -9,6 +9,7 @@ import sys
+ import typing as t
+ import uuid
+ from datetime import datetime
++from datetime import tzinfo as _tzinfo
+ from gettext import gettext as _
+ from gettext import ngettext
+ 
+@@ -515,8 +516,15 @@ class Choice(ParamType[_ValueT_co], t.Generic[_ValueT_co]):
+         return [CompletionItem(c) for c in matched]
+ 
+ 
+-class DateTimeInfoDict(ParamTypeInfoDict):
+-    formats: cabc.Sequence[str]
++if t.TYPE_CHECKING:
++
++    class DateTimeInfoDict(ParamTypeInfoDict):
++        formats: cabc.Sequence[str]
++        allow_iso8601: te.NotRequired[bool]
++else:
++
++    class DateTimeInfoDict(ParamTypeInfoDict):
++        formats: cabc.Sequence[str]
+ 
+ 
+ class DateTime(ParamType[datetime]):
+@@ -538,50 +546,93 @@ class DateTime(ParamType[datetime]):
+                     which they should be tried. Defaults to
+                     ``'%Y-%m-%d'``, ``'%Y-%m-%dT%H:%M:%S'``,
+                     ``'%Y-%m-%d %H:%M:%S'``.
++    :param tzinfo: Optional default :class:`datetime.tzinfo` to attach to naive
++                   datetimes. Already timezone-aware datetimes keep their
++                   existing offset.
++    :param allow_iso8601: When ``True``, fall back to
++                          :meth:`datetime.datetime.fromisoformat` if none of
++                          ``formats`` match.
+     """
+ 
+     name = "datetime"
+ 
+     formats: cabc.Sequence[str]
++    tzinfo: _tzinfo | None
++    allow_iso8601: bool
+ 
+-    def __init__(self, formats: cabc.Sequence[str] | None = None):
++    def __init__(
++        self,
++        formats: cabc.Sequence[str] | None = None,
++        tzinfo: _tzinfo | None = None,
++        allow_iso8601: bool = False,
++    ) -> None:
+         self.formats = formats or [
+             "%Y-%m-%d",
+             "%Y-%m-%dT%H:%M:%S",
+             "%Y-%m-%d %H:%M:%S",
+         ]
++        self.tzinfo = tzinfo
++        self.allow_iso8601 = allow_iso8601
+ 
+     def to_info_dict(self) -> DateTimeInfoDict:
+-        return {"formats": self.formats, **super().to_info_dict()}
++        info_dict: DateTimeInfoDict = {
++            "formats": self.formats,
++            **super().to_info_dict(),
++        }
++        if self.allow_iso8601:
++            info_dict["allow_iso8601"] = True
++        return info_dict
+ 
+     def get_metavar(self, param: Parameter, ctx: Context) -> str:
++        if self.allow_iso8601:
++            return f"[{'|'.join(self.formats)}|ISO-8601]"
+         return f"[{'|'.join(self.formats)}]"
+ 
+     def _try_to_convert_date(self, value: t.Any, format: str) -> datetime | None:
+         try:
+             return datetime.strptime(value, format)
+-        except ValueError:
++        except (ValueError, TypeError):
+             return None
+ 
++    def _apply_tzinfo(self, dt: datetime) -> datetime:
++        if self.tzinfo is not None and (dt.tzinfo is None or dt.utcoffset() is None):
++            return dt.replace(tzinfo=self.tzinfo)
++        return dt
++
+     def convert(
+         self, value: t.Any, param: Parameter | None, ctx: Context | None
+     ) -> datetime:
+         if isinstance(value, datetime):
+-            return value
++            return self._apply_tzinfo(value)
+ 
+         for format in self.formats:
+             converted = self._try_to_convert_date(value, format)
+ 
+             if converted is not None:
+-                return converted
++                return self._apply_tzinfo(converted)
++
++        if self.allow_iso8601 and isinstance(value, str):
++            iso_value = f"{value[:-1]}+00:00" if value.endswith(("Z", "z")) else value
++            try:
++                return self._apply_tzinfo(datetime.fromisoformat(iso_value))
++            except ValueError:
++                pass
+ 
+         formats_str = ", ".join(map(repr, self.formats))
+-        self.fail(
+-            ngettext(
++        if self.allow_iso8601:
++            msg = ngettext(
++                "{value!r} does not match the format {format} or ISO-8601.",
++                "{value!r} does not match the formats {formats} or ISO-8601.",
++                len(self.formats),
++            )
++        else:
++            msg = ngettext(
+                 "{value!r} does not match the format {format}.",
+                 "{value!r} does not match the formats {formats}.",
+                 len(self.formats),
+-            ).format(value=value, format=formats_str, formats=formats_str),
++            )
++        self.fail(
++            msg.format(value=value, format=formats_str, formats=formats_str),
+             param,
+             ctx,
+         )
