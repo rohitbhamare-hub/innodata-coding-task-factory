@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-005",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_regression_tests": [
+    "tests/test_formatting.py::test_basic_functionality",
+    "tests/test_formatting.py::test_formatting_empty_help_lines",
+    "tests/test_formatting.py::test_formatting_usage_error_nested",
+    "tests/test_formatting.py::test_help_formatter_write_text",
+    "tests/test_formatting.py::test_help_formatter_write_usage",
+    "tests/test_formatting.py::test_command_write_usage_no_args"
+  ],
+  "unique_upstream_regression_test_count": 6,
+  "regression_test_files": [
+    "tests/test_formatting.py"
+  ],
+  "requirements_regression_map": {
+    "REQ-005-1": [
+      "tests/test_formatting.py::test_help_formatter_write_text",
+      "tests/test_formatting.py::test_help_formatter_write_usage"
+    ],
+    "REQ-005-2": [],
+    "REQ-005-3": [
+      "tests/test_formatting.py::test_basic_functionality",
+      "tests/test_formatting.py::test_formatting_empty_help_lines",
+      "tests/test_formatting.py::test_formatting_usage_error_nested",
+      "tests/test_formatting.py::test_command_write_usage_no_args"
+    ]
+  }
+}

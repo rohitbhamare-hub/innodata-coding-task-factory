@@ -38,7 +38,7 @@ def load_phase2_inputs(
         for feat in approved_data.get("final_approved_features", [])
     }
     selected = decisions_data.get("selected_features", [])
-    if "FEAT-005" in selected or "FEAT-006" in selected or "FEAT-007" in selected:
+    if "FEAT-006" in selected or "FEAT-007" in selected:
         raise ValueError("Excluded/reserve feature IDs must not appear in selected_features.")
 
     for feat_id in selected:
