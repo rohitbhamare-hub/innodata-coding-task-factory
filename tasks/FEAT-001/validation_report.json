@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-001",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_clean_verified": true,
+  "reference_patch": {
+    "patch_path": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-001/reference_solution.patch",
+    "changed_files": [
+      "src/click/types.py"
+    ],
+    "added_files": [],
+    "hunks": 4,
+    "insertions": 38,
+    "deletions": 4,
+    "byte_size": 3442
+  },
+  "tests_patch": {
+    "patch_path": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-001/tests.patch",
+    "changed_files": [
+      "tests/test_types/test_feat_001_feature.py"
+    ],
+    "added_files": [
+      "tests/test_types/test_feat_001_feature.py"
+    ],
+    "hunks": 1,
+    "insertions": 181,
+    "deletions": 0,
+    "byte_size": 6826
+  },
+  "requirement_map_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-001/requirement_test_map.json",
+  "requirement_coverage": {
+    "total_requirements": 6,
+    "covered_requirements": 6,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 7,
+    "unique_upstream_regression_test_count": 10
+  },
+  "checks": {
+    "baseline_suite": null,
+    "red_feature_tests_failed": true,
+    "red_feature_counts": {
+      "failed": 7
+    },
+    "red_upstream_regression_passed": true,
+    "green_feature_tests_passed": true,
+    "green_feature_counts": {
+      "passed": 7
+    },
+    "green_upstream_regression_passed": true,
+    "green_full_suite_passed": true,
+    "green_full_counts": {
+      "passed": 2357,
+      "skipped": 108,
+      "deselected": 31000,
+      "xfailed": 1
+    }
+  },
+  "overall_status": "PASSED"
+}

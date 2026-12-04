@@ -1,0 +1,73 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-003",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "baseline_clean_verified": true,
+  "reference_patch": {
+    "patch_path": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-003/reference_solution.patch",
+    "changed_files": [
+      "src/click/_termui_impl.py",
+      "src/click/termui.py"
+    ],
+    "added_files": [],
+    "hunks": 9,
+    "insertions": 27,
+    "deletions": 0,
+    "byte_size": 3363
+  },
+  "tests_patch": {
+    "patch_path": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-003/tests.patch",
+    "changed_files": [
+      "tests/test_feat_003_feature.py"
+    ],
+    "added_files": [
+      "tests/test_feat_003_feature.py"
+    ],
+    "hunks": 1,
+    "insertions": 158,
+    "deletions": 0,
+    "byte_size": 5797
+  },
+  "requirement_map_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-003/requirement_test_map.json",
+  "requirement_coverage": {
+    "total_requirements": 4,
+    "covered_requirements": 4,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 6,
+    "unique_upstream_regression_test_count": 7
+  },
+  "checks": {
+    "baseline_suite": {
+      "exit_code": 0,
+      "passed": true,
+      "targets": [
+        "<full-suite>"
+      ],
+      "counts": {
+        "passed": 2350,
+        "skipped": 108,
+        "deselected": 31000,
+        "xfailed": 1
+      },
+      "output_tail": "........................................................................ [ 35%]\n........................................................................ [ 38%]\n........................................................................ [ 40%]\n........................................................................ [ 43%]\n........................................................................ [ 46%]\n........................................................................ [ 49%]\n........................................................................ [ 52%]\n........................................................................ [ 55%]\n........................................................................ [ 58%]\n........................................................................ [ 61%]\n.............................ss..........................ssss........... [ 64%]\n.....................ssssssssssss......................ssssss........... [ 67%]\n........................................................................ [ 70%]\n........................................................................ [ 73%]\n........ssss.ssssss..............................s.s.................... [ 76%]\n...............................sssssssssssssssssssssssssssssssssssssssss [ 79%]\nsssssssssssssssssssss...........................................sssss... [ 81%]\nsssss................................................................... [ 84%]\n........................................................................ [ 87%]\n........................................................................ [ 90%]\n........................................................................ [ 93%]\n........................................................................ [ 96%]\n........................................................................ [ 99%]\n...........                                                              [100%]\n2350 passed, 108 skipped, 31000 deselected, 1 xfailed in 23.11s"
+    },
+    "red_feature_tests_failed": true,
+    "red_feature_counts": {
+      "failed": 6
+    },
+    "red_upstream_regression_passed": true,
+    "green_feature_tests_passed": true,
+    "green_feature_counts": {
+      "passed": 6
+    },
+    "green_upstream_regression_passed": true,
+    "green_full_suite_passed": true,
+    "green_full_counts": {
+      "passed": 2356,
+      "skipped": 108,
+      "deselected": 31000,
+      "xfailed": 1
+    }
+  },
+  "overall_status": "PASSED"
+}

@@ -1,0 +1,160 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-002",
+  "title": "Native command alias support on Group",
+  "difficulty": "medium",
+  "baseline": {
+    "repository": "pallets/click",
+    "version": "8.5.1",
+    "commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+  },
+  "scope": {
+    "affected_modules": [
+      "click.core",
+      "click.decorators"
+    ],
+    "target_files": [
+      "src/click/core.py"
+    ],
+    "related_symbols": [
+      "click.core.Group.__init__",
+      "click.core.Group.add_command",
+      "click.core.Group.command",
+      "click.core.Group.group",
+      "click.core.Group.get_command",
+      "click.core.Group.list_commands",
+      "click.core.Group.format_commands",
+      "click.core.Group.resolve_command",
+      "click.core.Group.shell_complete",
+      "click.core.Group.to_info_dict",
+      "click.core._complete_visible_commands"
+    ],
+    "upstream_regression_tests": [
+      "tests/test_commands.py::test_auto_shorthelp",
+      "tests/test_commands.py::test_invoked_subcommand",
+      "tests/test_commands.py::test_aliased_command_canonical_name",
+      "tests/test_commands.py::test_group_add_command_name",
+      "tests/test_commands.py::test_unknown_command",
+      "tests/test_commands.py::test_suggest_possible_commands",
+      "tests/test_command_decorators.py::test_custom_command_no_parens",
+      "tests/test_command_decorators.py::test_group_no_parens",
+      "tests/test_chain.py::test_basic_chaining",
+      "tests/test_chain.py::test_chaining_help",
+      "tests/test_chain.py::test_chaining_with_options",
+      "tests/test_chain.py::test_chaining_with_arguments",
+      "tests/test_normalization.py::test_command_normalization",
+      "tests/test_shell_completion.py::test_group",
+      "tests/test_shell_completion.py::test_nested_group",
+      "tests/test_shell_completion.py::test_chained",
+      "tests/test_info_dict.py::test_command",
+      "tests/test_formatting.py::test_formatting_usage_error_nested"
+    ]
+  },
+  "design_decisions": {
+    "api_signature": "Group.add_command(cmd, name=None, aliases=None)",
+    "storage": "Group._aliases dict mapping alias -> canonical_name",
+    "resolve_command_returns": "canonical_name",
+    "help_display_format": "canonical (alias1, alias2)",
+    "collision_policy": "atomic_prevalidation_raise_ValueError",
+    "to_info_dict_policy": "canonical_only"
+  },
+  "constraints": [
+    "Group.commands and list_commands() must contain canonical names only.",
+    "Failed add_command validation must never partially mutate Group.commands or Group._aliases.",
+    "Preserve no-parentheses @grp.command and @grp.group decorator support.",
+    "Exclude hidden commands from help and shell completion.",
+    "Emit zero warnings under filterwarnings=['error']."
+  ],
+  "requirements": [
+    {
+      "id": "REQ-002-1",
+      "summary": "Initialize Group._aliases and keep Group.commands and list_commands() canonical-only.",
+      "acceptance_criteria": [
+        "Group.__init__ initializes self._aliases as an empty dict[str, str].",
+        "Registering aliases never inserts alias keys into self.commands or list_commands()."
+      ],
+      "target_symbols": [
+        "click.core.Group.__init__",
+        "click.core.Group.list_commands"
+      ]
+    },
+    {
+      "id": "REQ-002-2",
+      "summary": "Support aliases on Group.add_command with atomic collision, duplicate canonical, self-alias, duplicate alias, and empty-alias rejection.",
+      "acceptance_criteria": [
+        "Group.add_command(cmd, name=None, aliases=None) stores validated aliases in self._aliases[alias] = name.",
+        "Rejects duplicate canonical name already in self.commands or self._aliases with ValueError.",
+        "Rejects any alias colliding with self.commands, self._aliases, canonical name, duplicates in aliases, or empty/whitespace aliases with ValueError.",
+        "Validates all names before mutating self.commands or self._aliases so failed calls leave group state unchanged."
+      ],
+      "target_symbols": [
+        "click.core.Group.add_command"
+      ]
+    },
+    {
+      "id": "REQ-002-3",
+      "summary": "Support aliases in Group.command() and Group.group() decorators while preserving no-parens usage.",
+      "acceptance_criteria": [
+        "@grp.command(aliases=[...]) and @grp.group(aliases=[...]) register aliases without passing aliases to Command.__init__.",
+        "@grp.command and @grp.group without parentheses continue to work."
+      ],
+      "target_symbols": [
+        "click.core.Group.command",
+        "click.core.Group.group"
+      ]
+    },
+    {
+      "id": "REQ-002-4",
+      "summary": "Resolve and invoke aliases via get_command() and invoke() across regular, nested, and chained groups.",
+      "acceptance_criteria": [
+        "Group.get_command(ctx, alias) returns the Command mapped from self._aliases[alias].",
+        "Invoking via alias works for single commands, nested subgroups, and chain=True groups."
+      ],
+      "target_symbols": [
+        "click.core.Group.get_command",
+        "click.core.Group.invoke"
+      ]
+    },
+    {
+      "id": "REQ-002-5",
+      "summary": "Return canonical name in resolve_command(), support token normalization, and suggest aliases on NoSuchCommand.",
+      "acceptance_criteria": [
+        "Group.resolve_command returns the canonical command name so ctx.invoked_subcommand and sub_ctx.info_name are canonical.",
+        "Token normalization (ctx.token_normalize_func) resolves normalized aliases.",
+        "NoSuchCommand possibilities include both canonical commands and registered aliases."
+      ],
+      "target_symbols": [
+        "click.core.Group.resolve_command"
+      ]
+    },
+    {
+      "id": "REQ-002-6",
+      "summary": "Display aliases beside canonical names in Group.format_commands() and exclude hidden commands.",
+      "acceptance_criteria": [
+        "Visible commands with aliases render as 'canonical (alias1, alias2)' in help output.",
+        "Column-width limit accounts for full formatted label including aliases.",
+        "Commands without aliases render unchanged; hidden commands are omitted."
+      ],
+      "target_symbols": [
+        "click.core.Group.format_commands"
+      ]
+    },
+    {
+      "id": "REQ-002-7",
+      "summary": "Include non-hidden aliases in shell completion and keep to_info_dict() canonical-only.",
+      "acceptance_criteria": [
+        "Group.shell_complete returns CompletionItems for matching non-hidden aliases and canonical commands.",
+        "Hidden commands' aliases are excluded from shell completion.",
+        "Group.to_info_dict(ctx)['commands'] contains canonical names only."
+      ],
+      "target_symbols": [
+        "click.core.Group.shell_complete",
+        "click.core.Group.to_info_dict"
+      ]
+    }
+  ],
+  "non_goals": [
+    "Do not add an aliases parameter to top-level click.Command or @click.command.",
+    "Do not expose _aliases in Group.to_info_dict()."
+  ]
+}

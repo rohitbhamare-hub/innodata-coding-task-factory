@@ -1,0 +1,111 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-002",
+  "spec_file": "tasks/FEAT-002/task_spec.json",
+  "feature_test_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-002/tests/test_feat_002_feature.py",
+  "regression_test_files": [
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_formatting.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_shell_completion.py"
+  ],
+  "mappings": [
+    {
+      "requirement_id": "REQ-002-1",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_aliases_canonical_list_commands_and_to_info_dict"
+      ],
+      "regression_tests": [
+        "tests/test_info_dict.py::test_command"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-2",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_add_command_with_aliases_and_invocation",
+        "test_feat_002_feature.py::test_group_aliases_reject_collisions_atomically",
+        "test_feat_002_feature.py::test_group_aliases_reject_self_duplicate_and_empty"
+      ],
+      "regression_tests": [
+        "tests/test_commands.py::test_group_add_command_name"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-3",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_command_and_group_decorators_with_aliases_and_no_parens"
+      ],
+      "regression_tests": [
+        "tests/test_command_decorators.py::test_custom_command_no_parens",
+        "tests/test_command_decorators.py::test_group_no_parens"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-4",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_add_command_with_aliases_and_invocation",
+        "test_feat_002_feature.py::test_group_aliases_nested_groups_and_chain_invocation"
+      ],
+      "regression_tests": [
+        "tests/test_chain.py::test_basic_chaining",
+        "tests/test_chain.py::test_chaining_with_options",
+        "tests/test_chain.py::test_chaining_with_arguments"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-5",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_resolve_command_canonical_invoked_subcommand_and_info_name",
+        "test_feat_002_feature.py::test_group_aliases_token_normalization_and_unknown_suggestions"
+      ],
+      "regression_tests": [
+        "tests/test_commands.py::test_invoked_subcommand",
+        "tests/test_commands.py::test_aliased_command_canonical_name",
+        "tests/test_commands.py::test_unknown_command",
+        "tests/test_commands.py::test_suggest_possible_commands",
+        "tests/test_normalization.py::test_command_normalization"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-6",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_aliases_help_formatting_and_hidden_exclusion"
+      ],
+      "regression_tests": [
+        "tests/test_commands.py::test_auto_shorthelp",
+        "tests/test_chain.py::test_chaining_help",
+        "tests/test_formatting.py::test_formatting_usage_error_nested"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-002-7",
+      "feature_tests": [
+        "test_feat_002_feature.py::test_group_aliases_canonical_list_commands_and_to_info_dict",
+        "test_feat_002_feature.py::test_group_aliases_shell_completion_and_hidden_exclusion"
+      ],
+      "regression_tests": [
+        "tests/test_shell_completion.py::test_group",
+        "tests/test_shell_completion.py::test_nested_group",
+        "tests/test_shell_completion.py::test_chained",
+        "tests/test_info_dict.py::test_command"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_summary": {
+    "total_requirements": 7,
+    "covered_requirements": 7,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 10,
+    "unique_upstream_regression_test_count": 18
+  }
+}

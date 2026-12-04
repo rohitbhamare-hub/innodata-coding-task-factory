@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-001",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_regression_tests": [
+    "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+    "tests/test_basic.py::test_choice_option",
+    "tests/test_basic.py::test_choice_argument",
+    "tests/test_basic.py::test_choice_argument_enum",
+    "tests/test_basic.py::test_choice_argument_custom_type",
+    "tests/test_basic.py::test_choice_argument_none",
+    "tests/test_basic.py::test_choice_argument_optional_metavar",
+    "tests/test_normalization.py::test_choice_normalization",
+    "tests/test_info_dict.py::test_parameter",
+    "tests/test_imports.py::test_light_imports"
+  ],
+  "unique_upstream_regression_test_count": 10,
+  "regression_test_files": [
+    "tests/test_basic.py",
+    "tests/test_imports.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_types/test_Choice.py"
+  ],
+  "requirements_regression_map": {
+    "REQ-001-1": [
+      "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+      "tests/test_basic.py::test_choice_option"
+    ],
+    "REQ-001-2": [
+      "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+      "tests/test_basic.py::test_choice_option",
+      "tests/test_basic.py::test_choice_argument",
+      "tests/test_basic.py::test_choice_argument_optional_metavar"
+    ],
+    "REQ-001-3": [],
+    "REQ-001-4": [
+      "tests/test_basic.py::test_choice_argument_enum",
+      "tests/test_basic.py::test_choice_argument_custom_type",
+      "tests/test_basic.py::test_choice_argument_none",
+      "tests/test_normalization.py::test_choice_normalization"
+    ],
+    "REQ-001-5": [
+      "tests/test_info_dict.py::test_parameter"
+    ],
+    "REQ-001-6": [
+      "tests/test_imports.py::test_light_imports"
+    ]
+  },
+  "dependency_importers": {
+    "click.types": [
+      "click",
+      "click.core",
+      "click.termui"
+    ],
+    "click.exceptions": [
+      "click",
+      "click._termui_impl",
+      "click.core",
+      "click.parser",
+      "click.termui",
+      "click.types",
+      "click.utils"
+    ]
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-002",
+  "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+  "upstream_regression_tests": [
+    "tests/test_commands.py::test_auto_shorthelp",
+    "tests/test_commands.py::test_invoked_subcommand",
+    "tests/test_commands.py::test_aliased_command_canonical_name",
+    "tests/test_commands.py::test_group_add_command_name",
+    "tests/test_commands.py::test_unknown_command",
+    "tests/test_commands.py::test_suggest_possible_commands",
+    "tests/test_command_decorators.py::test_custom_command_no_parens",
+    "tests/test_command_decorators.py::test_group_no_parens",
+    "tests/test_chain.py::test_basic_chaining",
+    "tests/test_chain.py::test_chaining_help",
+    "tests/test_chain.py::test_chaining_with_options",
+    "tests/test_chain.py::test_chaining_with_arguments",
+    "tests/test_normalization.py::test_command_normalization",
+    "tests/test_shell_completion.py::test_group",
+    "tests/test_shell_completion.py::test_nested_group",
+    "tests/test_shell_completion.py::test_chained",
+    "tests/test_info_dict.py::test_command",
+    "tests/test_formatting.py::test_formatting_usage_error_nested"
+  ],
+  "unique_upstream_regression_test_count": 18,
+  "regression_test_files": [
+    "tests/test_chain.py",
+    "tests/test_command_decorators.py",
+    "tests/test_commands.py",
+    "tests/test_formatting.py",
+    "tests/test_info_dict.py",
+    "tests/test_normalization.py",
+    "tests/test_shell_completion.py"
+  ],
+  "requirements_regression_map": {
+    "REQ-002-1": [
+      "tests/test_info_dict.py::test_command"
+    ],
+    "REQ-002-2": [
+      "tests/test_commands.py::test_group_add_command_name"
+    ],
+    "REQ-002-3": [
+      "tests/test_command_decorators.py::test_custom_command_no_parens",
+      "tests/test_command_decorators.py::test_group_no_parens"
+    ],
+    "REQ-002-4": [
+      "tests/test_chain.py::test_basic_chaining",
+      "tests/test_chain.py::test_chaining_with_options",
+      "tests/test_chain.py::test_chaining_with_arguments"
+    ],
+    "REQ-002-5": [
+      "tests/test_commands.py::test_invoked_subcommand",
+      "tests/test_commands.py::test_aliased_command_canonical_name",
+      "tests/test_commands.py::test_unknown_command",
+      "tests/test_commands.py::test_suggest_possible_commands",
+      "tests/test_normalization.py::test_command_normalization"
+    ],
+    "REQ-002-6": [
+      "tests/test_commands.py::test_auto_shorthelp",
+      "tests/test_chain.py::test_chaining_help",
+      "tests/test_formatting.py::test_formatting_usage_error_nested"
+    ],
+    "REQ-002-7": [
+      "tests/test_shell_completion.py::test_group",
+      "tests/test_shell_completion.py::test_nested_group",
+      "tests/test_shell_completion.py::test_chained",
+      "tests/test_info_dict.py::test_command"
+    ]
+  },
+  "dependency_importers": {
+    "click.core": [
+      "click",
+      "click.decorators",
+      "click.exceptions",
+      "click.globals",
+      "click.parser",
+      "click.shell_completion",
+      "click.testing",
+      "click.types"
+    ],
+    "click.decorators": [
+      "click",
+      "click.core"
+    ]
+  }
+}
