@@ -1,0 +1,98 @@
+diff --git a/src/click/_termui_impl.py b/src/click/_termui_impl.py
+index 99ba7f9..29ce0b6 100644
+--- a/src/click/_termui_impl.py
++++ b/src/click/_termui_impl.py
+@@ -59,6 +59,8 @@ class ProgressBar(t.Generic[V]):
+         color: bool | None = None,
+         update_min_steps: int = 1,
+         width: int = 30,
++        show_rate: bool = False,
++        unit: str = "it",
+     ) -> None:
+         self.fill_char = fill_char
+         self.empty_char = empty_char
+@@ -68,6 +70,8 @@ class ProgressBar(t.Generic[V]):
+         self.show_eta = show_eta
+         self.show_percent = show_percent
+         self.show_pos = show_pos
++        self.show_rate = show_rate
++        self.unit = unit
+         self.item_show_func = item_show_func
+         self.label: str = label or ""
+ 
+@@ -201,6 +205,13 @@ class ProgressBar(t.Generic[V]):
+     def format_pct(self) -> str:
+         return f"{int(self.pct * 100): 4}%"[1:]
+ 
++    def format_rate(self) -> str:
++        elapsed = time.time() - self.start
++        if self.pos <= 0 or elapsed <= 0:
++            return ""
++        rate = self.pos / elapsed
++        return f"{rate:.1f} {self.unit}/s"
++
+     def format_bar(self) -> str:
+         if self.length is not None:
+             bar_length = int(self.pct * self.width)
+@@ -233,6 +244,10 @@ class ProgressBar(t.Generic[V]):
+             info_bits.append(self.format_pct())
+         if self.show_eta and self.eta_known and not self.finished:
+             info_bits.append(self.format_eta())
++        if self.show_rate:
++            rate = self.format_rate()
++            if rate:
++                info_bits.append(rate)
+         if self.item_show_func is not None:
+             item_info = self.item_show_func(self.current_item)
+             if item_info is not None:
+diff --git a/src/click/termui.py b/src/click/termui.py
+index 8fe0085..3e475e4 100644
+--- a/src/click/termui.py
++++ b/src/click/termui.py
+@@ -416,6 +416,8 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    show_rate: bool = False,
++    unit: str = "it",
+ ) -> ProgressBar[int]: ...
+ 
+ 
+@@ -437,6 +439,8 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    show_rate: bool = False,
++    unit: str = "it",
+ ) -> ProgressBar[V]: ...
+ 
+ 
+@@ -457,6 +461,8 @@ def progressbar(
+     file: t.TextIO | None = None,
+     color: bool | None = None,
+     update_min_steps: int = 1,
++    show_rate: bool = False,
++    unit: str = "it",
+ ) -> ProgressBar[V]:
+     """This function creates an iterable context manager that can be used
+     to iterate over something while showing a progress bar.  It will
+@@ -554,6 +560,10 @@ def progressbar(
+                   which is not the case by default.
+     :param update_min_steps: Render only when this many updates have
+         completed. This allows tuning for very fast iterators.
++    :param show_rate: Enables or disables the throughput rate display.
++        Defaults to ``False``.
++    :param unit: Unit label shown next to the throughput rate. Defaults to
++        ``"it"``.
+ 
+     .. versionadded:: 8.2
+         The ``hidden`` argument.
+@@ -596,6 +606,8 @@ def progressbar(
+         width=width,
+         color=color,
+         update_min_steps=update_min_steps,
++        show_rate=show_rate,
++        unit=unit,
+     )
+ 
+ 
