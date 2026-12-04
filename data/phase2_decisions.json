@@ -9,18 +9,19 @@
     "FEAT-001",
     "FEAT-002",
     "FEAT-003",
-    "FEAT-004"
+    "FEAT-004",
+    "FEAT-005"
   ],
   "excluded_features": {
-    "FEAT-005": "Excluded: Click 8.5.0 deprecated process-wide CWD mutation (CliRunner.isolated_filesystem) as non-thread-safe.",
-    "FEAT-006": "Reserve candidate outside current Phase 2 implementation scope.",
+    "CANDIDATE_FEAT-005 (CliRunner.invoke cwd)": "Excluded: Click 8.5.0 deprecated process-wide CWD mutation (CliRunner.isolated_filesystem) as non-thread-safe.",
     "FEAT-007": "Duplicate of FEAT-001 removed in Phase 1 deduplication."
   },
   "implementation_order": [
     "FEAT-003",
     "FEAT-001",
     "FEAT-004",
-    "FEAT-002"
+    "FEAT-002",
+    "FEAT-005"
   ],
   "features": {
     "FEAT-001": {
@@ -611,6 +612,124 @@
       "non_goals": [
         "Do not convert aware datetimes into self.tzinfo via astimezone().",
         "Do not serialize tzinfo in to_info_dict()."
+      ]
+    },
+    "FEAT-005": {
+      "feature_id": "FEAT-005",
+      "source_candidate_id": "FEAT-006",
+      "feature_name": "Configurable command ordering and JSON help export in HelpFormatter",
+      "feature_description": "Add structured help-section tracking, optional definition-list sorting, and dictionary/JSON export helpers (to_dict() and format_json()) to HelpFormatter, with optional structured/sorted help support in Command.get_help.",
+      "expected_behaviour": "HelpFormatter records structured usage, description paragraphs, and named sections (with their definition-list rows) alongside its existing plain-text buffer. Calling HelpFormatter.to_dict() returns a JSON-serializable dictionary of usage, text, and sections; HelpFormatter.format_json() returns its JSON string representation; and optional sort_dl/order controls allow deterministic sorting of definition-list entries without altering default getvalue() output.",
+      "relevant_click_modules": [
+        "click.formatting",
+        "click.core"
+      ],
+      "feasibility_reasoning": "Scored 100/100 in Phase 1 feasibility analysis. Scoped cleanly to HelpFormatter in src/click/formatting.py and Command.get_help/format_help in src/click/core.py, uses only Python stdlib (json), requires no external services, and preserves byte-for-byte plain-text output by default.",
+      "novelty_reasoning": "Verified absent from Click 8.5.1 (cf19179e8e2fd54c601378cec9e0d21bb12b6fb1). HelpFormatter only maintains a flat list[str] buffer with getvalue(), and Command.to_info_dict() exports parameter/command metadata rather than formatted help sections or JSON help output.",
+      "difference_from_existing_features": "Distinct from FEAT-001 (Choice error suggestions), FEAT-002 (Group command aliases), FEAT-003 (ProgressBar throughput rate), and FEAT-004 (DateTime timezone/ISO-8601 parsing). Targets HelpFormatter structured rendering and JSON help export rather than parameter types, command routing, or progress bars.",
+      "testing_approach": "Add pytest unit tests exercising HelpFormatter.to_dict(), HelpFormatter.format_json(), section/definition-list tracking, optional sorting, and Command.get_help integration using CliRunner while verifying existing tests/test_formatting.py tests remain unchanged.",
+      "baseline_commit": "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1",
+      "slug": "feat_005",
+      "feature_test_file": "tasks/FEAT-005/tests/test_feat_005_feature.py",
+      "worktree_test_relpath": "tests/test_feat_005_feature.py",
+      "affected_modules": [
+        "click.formatting",
+        "click.core"
+      ],
+      "target_files": [
+        "src/click/formatting.py",
+        "src/click/core.py"
+      ],
+      "related_symbols": [
+        "click.formatting.HelpFormatter.__init__",
+        "click.formatting.HelpFormatter.write_usage",
+        "click.formatting.HelpFormatter.write_heading",
+        "click.formatting.HelpFormatter.write_text",
+        "click.formatting.HelpFormatter.write_dl",
+        "click.formatting.HelpFormatter.section",
+        "click.formatting.HelpFormatter.getvalue",
+        "click.formatting.HelpFormatter.to_dict",
+        "click.formatting.HelpFormatter.format_json",
+        "click.core.Command.format_help",
+        "click.core.Command.get_help"
+      ],
+      "upstream_regression_tests": [
+        "tests/test_formatting.py::test_basic_functionality",
+        "tests/test_formatting.py::test_formatting_empty_help_lines",
+        "tests/test_formatting.py::test_formatting_usage_error_nested",
+        "tests/test_formatting.py::test_help_formatter_write_text",
+        "tests/test_formatting.py::test_help_formatter_write_usage",
+        "tests/test_formatting.py::test_command_write_usage_no_args"
+      ],
+      "design_decisions": {
+        "api_methods": [
+          "HelpFormatter.to_dict()",
+          "HelpFormatter.format_json(indent=2)"
+        ],
+        "ordering_option": "optional_sort_or_order_preserving_default",
+        "lazy_json_import": true,
+        "text_compatibility": "preserve_exact_getvalue_output_by_default"
+      },
+      "constraints": [
+        "Preserve exact baseline HelpFormatter.getvalue() and Command.get_help() plain-text output by default.",
+        "Do not import json at module top level if test_light_imports restricts startup imports; import lazily inside format_json() if needed.",
+        "Emit zero warnings under filterwarnings=['error']."
+      ],
+      "requirements": [
+        {
+          "id": "REQ-005-1",
+          "summary": "Track structured help metadata (usage, text, and named sections with definition-list items) in HelpFormatter.",
+          "acceptance_criteria": [
+            "HelpFormatter records usage, top-level description text, and sections created via section() / write_heading() / write_dl().",
+            "Existing plain-text buffer and getvalue() output remain unchanged."
+          ],
+          "target_symbols": [
+            "click.formatting.HelpFormatter.__init__",
+            "click.formatting.HelpFormatter.write_usage",
+            "click.formatting.HelpFormatter.write_text",
+            "click.formatting.HelpFormatter.write_dl",
+            "click.formatting.HelpFormatter.section"
+          ],
+          "regression_tests": [
+            "tests/test_formatting.py::test_basic_functionality",
+            "tests/test_formatting.py::test_help_formatter_write_text",
+            "tests/test_formatting.py::test_help_formatter_write_usage"
+          ]
+        },
+        {
+          "id": "REQ-005-2",
+          "summary": "Add HelpFormatter.to_dict() and HelpFormatter.format_json() for structured machine-readable help export.",
+          "acceptance_criteria": [
+            "to_dict() returns a JSON-serializable dict containing usage, text, and ordered sections with their entries.",
+            "format_json(indent=2) returns valid JSON matching to_dict()."
+          ],
+          "target_symbols": [
+            "click.formatting.HelpFormatter.to_dict",
+            "click.formatting.HelpFormatter.format_json"
+          ],
+          "regression_tests": []
+        },
+        {
+          "id": "REQ-005-3",
+          "summary": "Support optional definition-list/command ordering while preserving insertion order by default.",
+          "acceptance_criteria": [
+            "Default rendering preserves Click's existing order.",
+            "When sorting/ordering is enabled, definition-list entries are ordered deterministically in both text and structured output."
+          ],
+          "target_symbols": [
+            "click.formatting.HelpFormatter.write_dl",
+            "click.core.Command.format_help",
+            "click.core.Command.get_help"
+          ],
+          "regression_tests": [
+            "tests/test_formatting.py::test_formatting_empty_help_lines",
+            "tests/test_formatting.py::test_formatting_usage_error_nested"
+          ]
+        }
+      ],
+      "non_goals": [
+        "Do not alter Command.to_info_dict() schema.",
+        "Do not change default plain-text help formatting or Group alias rendering from FEAT-002."
       ]
     }
   }

@@ -1,6 +1,6 @@
 ============================= test session starts ==============================
 platform darwin -- Python 3.14.3, pytest-9.2.0, pluggy-1.7.0
-cachedir: /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp4jbfm7jb/.pytest_cache
+cachedir: /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp7m2xrf00/.pytest_cache
 rootdir: /Users/rohitbhamare/Documents/innodata-coding-task-factory/repository/click
 configfile: pyproject.toml
 testpaths: tests
@@ -102,12 +102,12 @@ src/click/types.py                492     38    132     13    91%   43, 57, 113-
 src/click/utils.py                235     42     88     10    80%   33, 45-47, 55-58, 135, 149-151, 180->exit, 234, 322->333, 350, 375-378, 418, 503-515, 535, 538-544, 547, 574, 577, 638->641, 641->644, 646-647
 ---------------------------------------------------------------------------
 TOTAL                            4857    659   1680    162    85%
-Coverage JSON written to file /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp4jbfm7jb/coverage.json
+Coverage JSON written to file /var/folders/_r/3pt97wyx3w30y98d658hjl440000gn/T/tmp7m2xrf00/coverage.json
 ======== 2433 passed, 25 skipped, 31000 deselected, 1 xfailed in 4.22s =========
 
-Exception ignored while finalizing database connection <sqlite3.Connection object at 0x10d6c3790>:
-ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d6c3790>
-Exception ignored while finalizing database connection <sqlite3.Connection object at 0x107f667a0>:
-ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107f667a0>
-Exception ignored while finalizing database connection <sqlite3.Connection object at 0x10d8ed7b0>:
-ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d8ed7b0>
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x107543d30>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x107543d30>
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x1075425c0>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x1075425c0>
+Exception ignored while finalizing database connection <sqlite3.Connection object at 0x10d0597b0>:
+ResourceWarning: unclosed database in <sqlite3.Connection object at 0x10d0597b0>
