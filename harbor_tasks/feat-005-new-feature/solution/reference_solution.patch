@@ -1,0 +1,263 @@
+diff --git a/src/click/core.py b/src/click/core.py
+index e4b6b57..40ad70c 100644
+--- a/src/click/core.py
++++ b/src/click/core.py
+@@ -1231,14 +1231,12 @@ class Command:
+             param.add_to_parser(parser, ctx)
+         return parser
+ 
+-    def get_help(self, ctx: Context) -> str:
+-        """Formats the help into a string and returns it.
+-
+-        Calls :meth:`format_help` internally.
+-        """
++    def get_help(self, ctx: Context, *, sort_dl: bool | None = None) -> str:
+         formatter = ctx.make_formatter()
++        if sort_dl is not None:
++            formatter.sort_dl = sort_dl
+         self.format_help(ctx, formatter)
+-        return formatter.getvalue().rstrip("\n")
++        return formatter.getvalue().rstrip(chr(10))
+ 
+     def get_short_help_str(self, limit: int = 45) -> str:
+         """Gets short help for the command or makes it by shortening the
+diff --git a/src/click/formatting.py b/src/click/formatting.py
+index c4aa2de..6075014 100644
+--- a/src/click/formatting.py
++++ b/src/click/formatting.py
+@@ -1,8 +1,10 @@
++
+ from __future__ import annotations
+ 
+ import collections.abc as cabc
+ from contextlib import contextmanager
+ from gettext import gettext as _
++from typing import Any
+ 
+ from ._compat import term_len
+ from .parser import _split_opt
+@@ -35,7 +37,7 @@ def wrap_text(
+     subsequent_indent: str = "",
+     preserve_paragraphs: bool = False,
+ ) -> str:
+-    """A helper function that intelligently wraps text.  By default, it
++    """A helper function that intelligently wraps text. By default, it
+     assumes that it operates on a single paragraph of text but if the
+     `preserve_paragraphs` parameter is provided it will intelligently
+     handle paragraphs (defined by two empty lines).
+@@ -43,21 +45,6 @@ def wrap_text(
+     If paragraphs are handled, a paragraph can be prefixed with an empty
+     line containing the ``\\b`` character (``\\x08``) to indicate that
+     no rewrapping should happen in that block.
+-
+-    :param text: the text that should be rewrapped.
+-    :param width: the maximum width for the text.
+-    :param initial_indent: the initial indent that should be placed on the
+-                           first line as a string.
+-    :param subsequent_indent: the indent string that should be placed on
+-                              each consecutive line.
+-    :param preserve_paragraphs: if this flag is set then the wrapping will
+-                                intelligently handle paragraphs.
+-
+-    .. versionchanged:: 8.4.0
+-        Width is measured in visible characters. ANSI escape sequences in
+-        ``text``, ``initial_indent``, or ``subsequent_indent`` no longer
+-        count toward the width budget, so styled input wraps based on what
+-        the user sees instead of raw byte length.
+     """
+     from ._textwrap import TextWrapper
+ 
+@@ -108,15 +95,14 @@ def wrap_text(
+ 
+ 
+ class HelpFormatter:
+-    """This class helps with formatting text-based help pages.  It's
+-    usually just needed for very special internal cases, but it's also
+-    exposed so that developers can write their own fancy outputs.
++    """This class helps with formatting text-based help pages.
+ 
+-    At present, it always writes into memory.
++    It also tracks structured help information for machine-readable export.
+ 
+     :param indent_increment: the additional increment for each level.
+-    :param width: the width for the text.  This defaults to the terminal
+-                  width clamped to a maximum of 78.
++    :param width: the width for the text.
++    :param max_width: the maximum width for the text.
++    :param sort_dl: whether to sort definition-list entries by their terms.
+     """
+ 
+     indent_increment: int
+@@ -129,6 +115,7 @@ class HelpFormatter:
+         indent_increment: int = 2,
+         width: int | None = None,
+         max_width: int | None = None,
++        sort_dl: bool = False,
+     ) -> None:
+         self.indent_increment = indent_increment
+         if max_width is None:
+@@ -143,6 +130,13 @@ class HelpFormatter:
+         self.current_indent = 0
+         self.buffer = []
+ 
++        # Structured help information.
++        self.sort_dl = sort_dl
++        self.usage: str | None = None
++        self.text: list[str] = []
++        self.sections: list[dict[str, Any]] = []
++        self._current_section: dict[str, Any] | None = None
++
+     def write(self, string: str) -> None:
+         """Writes a unicode string into the internal buffer."""
+         self.buffer.append(string)
+@@ -156,13 +150,9 @@ class HelpFormatter:
+         self.current_indent -= self.indent_increment
+ 
+     def write_usage(self, prog: str, args: str = "", prefix: str | None = None) -> None:
+-        """Writes a usage line into the buffer.
++        """Writes a usage line into the buffer and tracks its structured value."""
++        self.usage = f"{prog} {args}".strip()
+ 
+-        :param prog: the program name.
+-        :param args: whitespace separated list of arguments.
+-        :param prefix: The prefix for the first line. Defaults to
+-            ``"Usage: "``.
+-        """
+         if prefix is None:
+             prefix = "{usage} ".format(usage=_("Usage:"))
+ 
+@@ -170,15 +160,11 @@ class HelpFormatter:
+         text_width = self.width - self.current_indent
+ 
+         if not args:
+-            # Without args, the prefix's trailing space and the wrap_text
+-            # call that would normally place args on the line are both
+-            # unnecessary. Emit just the prefix line.
+             self.write(usage_prefix.rstrip(" "))
+             self.write("\n")
+             return
+ 
+         if text_width >= (term_len(usage_prefix) + 20):
+-            # The arguments will fit to the right of the prefix.
+             indent = " " * term_len(usage_prefix)
+             self.write(
+                 wrap_text(
+@@ -189,7 +175,6 @@ class HelpFormatter:
+                 )
+             )
+         else:
+-            # The prefix is too long, put the arguments on the next line.
+             self.write(usage_prefix)
+             self.write("\n")
+             indent = " " * (max(self.current_indent, term_len(prefix)) + 4)
+@@ -202,18 +187,22 @@ class HelpFormatter:
+         self.write("\n")
+ 
+     def write_heading(self, heading: str) -> None:
+-        """Writes a heading into the buffer."""
++        """Writes a heading and starts tracking a structured section."""
+         self.write(f"{'':>{self.current_indent}}{heading}:\n")
+ 
++        section = {"name": heading, "entries": []}
++        self.sections.append(section)
++        self._current_section = section
++
+     def write_paragraph(self) -> None:
+-        """Writes a paragraph into the buffer."""
++        """Writes a paragraph separator into the buffer."""
+         if self.buffer:
+             self.write("\n")
+ 
+     def write_text(self, text: str) -> None:
+-        """Writes re-indented text into the buffer.  This rewraps and
+-        preserves paragraphs.
+-        """
++        """Writes re-indented text and tracks the original text."""
++        self.text.append(text)
++
+         indent = " " * self.current_indent
+         self.write(
+             wrap_text(
+@@ -232,19 +221,25 @@ class HelpFormatter:
+         col_max: int = 30,
+         col_spacing: int = 2,
+     ) -> None:
+-        """Writes a definition list into the buffer.  This is how options
+-        and commands are usually formatted.
+-
+-        :param rows: a list of two item tuples for the terms and values.
+-        :param col_max: the maximum width of the first column.
+-        :param col_spacing: the number of spaces between the first and
+-                            second column.
+-        """
++        """Writes and tracks a definition list."""
+         rows = list(rows)
++
++        if self.sort_dl:
++            rows.sort(key=lambda row: row[0].casefold())
++
+         widths = measure_table(rows)
+         if len(widths) != 2:
+             raise TypeError("Expected two columns for definition list")
+ 
++        # Track definition-list entries in the current structured section.
++        if self._current_section is None:
++            self._current_section = {"name": None, "entries": []}
++            self.sections.append(self._current_section)
++
++        self._current_section["entries"].extend(
++            {"term": first, "description": second} for first, second in rows
++        )
++
+         first_col = min(widths[0], col_max) + col_spacing
+ 
+         for first, second in iter_rows(rows, len(widths)):
+@@ -272,11 +267,9 @@ class HelpFormatter:
+ 
+     @contextmanager
+     def section(self, name: str) -> cabc.Generator[None]:
+-        """Helpful context manager that writes a paragraph, a heading,
+-        and the indents.
++        """Writes a paragraph, heading, and indented section."""
++        previous_section = self._current_section
+ 
+-        :param name: the section name that is written as heading.
+-        """
+         self.write_paragraph()
+         self.write_heading(name)
+         self.indent()
+@@ -284,6 +277,7 @@ class HelpFormatter:
+             yield
+         finally:
+             self.dedent()
++            self._current_section = previous_section
+ 
+     @contextmanager
+     def indentation(self) -> cabc.Generator[None]:
+@@ -294,6 +288,26 @@ class HelpFormatter:
+         finally:
+             self.dedent()
+ 
++    def to_dict(self) -> dict[str, Any]:
++        """Returns structured help information as a JSON-serializable dict."""
++        return {
++            "usage": self.usage,
++            "text": "\n\n".join(self.text),
++            "sections": [
++                {
++                    "name": section["name"],
++                    "entries": [entry.copy() for entry in section["entries"]],
++                }
++                for section in self.sections
++            ],
++        }
++
++    def format_json(self, indent: int | None = 2) -> str:
++        """Returns structured help information as a JSON string."""
++        import json
++
++        return json.dumps(self.to_dict(), indent=indent)
++
+     def getvalue(self) -> str:
+         """Returns the buffer contents."""
+         return "".join(self.buffer)

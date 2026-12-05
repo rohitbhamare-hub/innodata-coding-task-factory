@@ -1,0 +1,50 @@
+{
+  "schema_version": "1.0",
+  "task_id": "FEAT-005",
+  "spec_file": "tasks/FEAT-005/task_spec.json",
+  "feature_test_file": "C:/Users/krish/innodata-coding-task-factory/tasks/FEAT-005/tests/test_feat_005_feature.py",
+  "regression_test_files": [
+    "tests/test_formatting.py"
+  ],
+  "mappings": [
+    {
+      "requirement_id": "REQ-005-1",
+      "feature_tests": [
+        "test_feat_005_feature.py::test_help_formatter_tracks_structured_usage_text_and_sections"
+      ],
+      "regression_tests": [
+        "tests/test_formatting.py::test_help_formatter_write_text",
+        "tests/test_formatting.py::test_help_formatter_write_usage"
+      ],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-005-2",
+      "feature_tests": [
+        "test_feat_005_feature.py::test_help_formatter_exports_valid_json"
+      ],
+      "regression_tests": [],
+      "covered": true
+    },
+    {
+      "requirement_id": "REQ-005-3",
+      "feature_tests": [
+        "test_feat_005_feature.py::test_help_formatter_optional_definition_list_sorting_and_command_help"
+      ],
+      "regression_tests": [
+        "tests/test_formatting.py::test_basic_functionality",
+        "tests/test_formatting.py::test_formatting_empty_help_lines",
+        "tests/test_formatting.py::test_formatting_usage_error_nested",
+        "tests/test_formatting.py::test_command_write_usage_no_args"
+      ],
+      "covered": true
+    }
+  ],
+  "coverage_summary": {
+    "total_requirements": 3,
+    "covered_requirements": 3,
+    "uncovered_requirements": [],
+    "unique_feature_test_count": 3,
+    "unique_upstream_regression_test_count": 6
+  }
+}

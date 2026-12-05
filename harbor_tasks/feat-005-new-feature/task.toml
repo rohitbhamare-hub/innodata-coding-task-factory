@@ -1,0 +1,17 @@
+schema_version = "1.4"
+artifacts = ["/app/src/click/formatting.py", "/app/src/click/core.py"]
+
+[task]
+name = "innodata/feat-005-new-feature"
+version = "1.0.0"
+description = "Add configurable command ordering and JSON help export to Click HelpFormatter."
+authors = [{ name = "Innodata Coding Task Factory" }]
+keywords = ["click", "python", "help", "formatting", "json"]
+
+[metadata]
+difficulty = "medium"
+base_commit = "cf19179e8e2fd54c601378cec9e0d21bb12b6fb1"
+
+[verifier]
+timeout_sec = 600.0
+environment_mode = "separate"
