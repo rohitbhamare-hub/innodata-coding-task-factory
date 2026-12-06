@@ -5,3 +5,6 @@ __pycache__/
 
 # Harbor validation outputs
 validation-results/
+
+# Upstream Click repository clone
+repository/click/

@@ -26,6 +26,10 @@ HARBOR_TASKS: dict[str, str] = {
 
 ALL_TASK_IDS: list[str] = ["FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004", "FEAT-005"]
 
+CLICK_REPO_URL = "https://github.com/pallets/click.git"
+CLICK_REPO_PATH = "repository/click"
+REQUIRED_HARBOR_SPEC = "harbor==0.25.*"
+
 PIPELINE_OUTPUT_FILES: list[str] = [
     "repository_analysis.json",
     "dependency_graph.json",
@@ -38,11 +42,25 @@ PIPELINE_OUTPUT_FILES: list[str] = [
 ]
 
 
+def _is_expected_remote(remote_url: str | None, expected_url: str = CLICK_REPO_URL) -> bool:
+    """Return True if remote_url matches expected_url or points to pallets/click."""
+    if not remote_url:
+        return False
+    norm = remote_url.strip().rstrip("/")
+    exp_norm = expected_url.strip().rstrip("/")
+    if norm == exp_norm or norm.removesuffix(".git") == exp_norm.removesuffix(".git"):
+        return True
+    if "pallets/click" in norm.lower() and "pallets/click" in exp_norm.lower():
+        return True
+    return False
+
+
 def check_repository_status(
     repo_root: str | Path,
     expected_commit: str = DEFAULT_BASELINE_COMMIT,
+    expected_remote: str = CLICK_REPO_URL,
 ) -> dict[str, Any]:
-    """Inspect repository existence, structure, and verify_baseline() status."""
+    """Inspect repository existence, structure, remote, working tree, and verify_baseline() status."""
     path = Path(repo_root)
     resolved = path.resolve()
     exists = path.is_dir()
@@ -52,6 +70,8 @@ def check_repository_status(
 
     actual_commit: str | None = None
     describe: str | None = None
+    remote_url: str | None = None
+    changed_files: list[str] = []
     if exists and is_git:
         proc = subprocess.run(
             ["git", "-C", str(resolved), "rev-parse", "HEAD"],
@@ -69,6 +89,24 @@ def check_repository_status(
         )
         if desc_proc.returncode == 0:
             describe = desc_proc.stdout.strip()
+        remote_proc = subprocess.run(
+            ["git", "-C", str(resolved), "remote", "get-url", "origin"],
+            capture_output=True,
+            text=True,
+            shell=False,
+        )
+        if remote_proc.returncode == 0:
+            remote_url = remote_proc.stdout.strip()
+        status_proc = subprocess.run(
+            ["git", "-C", str(resolved), "status", "--porcelain"],
+            capture_output=True,
+            text=True,
+            shell=False,
+        )
+        if status_proc.returncode == 0:
+            changed_files = [
+                line for line in status_proc.stdout.splitlines() if line.strip()
+            ]
 
     expected_clean = expected_commit.strip() if expected_commit else None
     verified = False
@@ -84,6 +122,14 @@ def check_repository_status(
     commit_match = bool(
         actual_commit and expected_clean and actual_commit == expected_clean
     ) if expected_clean else bool(actual_commit)
+    remote_match = _is_expected_remote(remote_url, expected_remote)
+    is_clean = len(changed_files) == 0 if (exists and is_git) else False
+    if not (exists and is_git):
+        working_tree_status = "N/A"
+    elif is_clean:
+        working_tree_status = "Clean"
+    else:
+        working_tree_status = f"Dirty ({len(changed_files)} changed)"
 
     return {
         "verified": verified,
@@ -96,8 +142,186 @@ def check_repository_status(
         "actual_commit": actual_commit,
         "expected_commit": expected_clean or "",
         "commit_match": commit_match,
+        "remote_url": remote_url,
+        "remote_match": remote_match,
+        "is_clean": is_clean,
+        "changed_files": changed_files,
+        "working_tree_status": working_tree_status,
         "describe": describe,
         "error": error,
+    }
+
+
+def ensure_click_repository(
+    repo_root: str | Path = CLICK_REPO_PATH,
+    expected_commit: str = DEFAULT_BASELINE_COMMIT,
+    repo_url: str = CLICK_REPO_URL,
+    checkout_if_clean: bool = False,
+) -> dict[str, Any]:
+    """Verify, reuse, or set up the Click repository at the required baseline commit."""
+    path = Path(repo_root)
+    expected_clean = expected_commit.strip()
+
+    # Case C: Path exists on disk but is not a Git repository
+    if path.exists() and (not path.is_dir() or not (path / ".git").exists()):
+        status = check_repository_status(path, expected_clean, repo_url)
+        return {
+            **status,
+            "ok": False,
+            "status": "not_git",
+            "can_checkout": False,
+            "message": (
+                f"Path '{path}' exists but is not a Git repository. "
+                "Inspect or move this directory before retrying."
+            ),
+            "error": (
+                f"Directory '{path}' exists without .git. "
+                "It was not deleted or overwritten."
+            ),
+        }
+
+    # Case B: Repository is missing -> clone full history and checkout baseline commit
+    if not path.exists():
+        path.parent.mkdir(parents=True, exist_ok=True)
+        clone_proc = subprocess.run(
+            ["git", "clone", repo_url, str(path)],
+            capture_output=True,
+            text=True,
+            shell=False,
+        )
+        if clone_proc.returncode != 0:
+            err_txt = clone_proc.stderr.strip() or clone_proc.stdout.strip() or "git clone failed."
+            status = check_repository_status(path, expected_clean, repo_url)
+            return {
+                **status,
+                "ok": False,
+                "status": "clone_failed",
+                "can_checkout": False,
+                "message": "Failed to clone Click repository.",
+                "error": err_txt,
+            }
+
+        co_proc = subprocess.run(
+            ["git", "-C", str(path), "checkout", expected_clean],
+            capture_output=True,
+            text=True,
+            shell=False,
+        )
+        if co_proc.returncode != 0:
+            err_txt = co_proc.stderr.strip() or co_proc.stdout.strip() or "git checkout failed."
+            status = check_repository_status(path, expected_clean, repo_url)
+            return {
+                **status,
+                "ok": False,
+                "status": "checkout_failed",
+                "can_checkout": False,
+                "message": f"Cloned repository but failed to checkout {expected_clean}.",
+                "error": err_txt,
+            }
+
+        status = check_repository_status(path, expected_clean, repo_url)
+        ok = bool(status["verified"] and status["remote_match"])
+        return {
+            **status,
+            "ok": ok,
+            "status": "cloned" if ok else "verification_failed",
+            "can_checkout": False,
+            "message": (
+                "Cloned Click repository and verified baseline commit."
+                if ok
+                else (status["error"] or "Repository verification failed after clone.")
+            ),
+        }
+
+    # Existing Git repository: inspect status, remote, commit, and working tree
+    status = check_repository_status(path, expected_clean, repo_url)
+
+    if not status["remote_match"]:
+        return {
+            **status,
+            "ok": False,
+            "status": "wrong_remote",
+            "can_checkout": False,
+            "message": "Origin remote does not point to the expected Click repository.",
+            "error": (
+                f"Expected origin remote '{repo_url}', found '{status['remote_url'] or 'none'}'."
+            ),
+        }
+
+    # Case D: Incorrect commit
+    if not status["commit_match"]:
+        if not status["is_clean"]:
+            return {
+                **status,
+                "ok": False,
+                "status": "dirty_mismatch",
+                "can_checkout": False,
+                "message": "Commit mismatch with dirty working tree; repository was not modified.",
+                "error": (
+                    f"Expected commit {expected_clean}, found {status['actual_commit']}. "
+                    "Working tree has uncommitted changes."
+                ),
+            }
+
+        if checkout_if_clean:
+            co_proc = subprocess.run(
+                ["git", "-C", str(status["resolved_path"]), "checkout", expected_clean],
+                capture_output=True,
+                text=True,
+                shell=False,
+            )
+            if co_proc.returncode != 0:
+                err_txt = co_proc.stderr.strip() or co_proc.stdout.strip() or "git checkout failed."
+                return {
+                    **status,
+                    "ok": False,
+                    "status": "checkout_failed",
+                    "can_checkout": True,
+                    "message": "Failed to checkout expected baseline commit.",
+                    "error": err_txt,
+                }
+            updated = check_repository_status(path, expected_clean, repo_url)
+            ok = bool(updated["verified"] and updated["remote_match"])
+            return {
+                **updated,
+                "ok": ok,
+                "status": "checked_out" if ok else "verification_failed",
+                "can_checkout": False,
+                "message": (
+                    "Checked out expected baseline commit and verified repository."
+                    if ok
+                    else (updated["error"] or "Verification failed after checkout.")
+                ),
+            }
+
+        return {
+            **status,
+            "ok": False,
+            "status": "commit_mismatch",
+            "can_checkout": True,
+            "message": "Repository commit does not match expected baseline.",
+            "error": (
+                f"Expected commit {expected_clean}, found {status['actual_commit']}. "
+                "Working tree is clean."
+            ),
+        }
+
+    # Case A: Existing valid clone -> reuse without downloading or cloning
+    if status["verified"]:
+        return {
+            **status,
+            "ok": True,
+            "status": "reused",
+            "can_checkout": False,
+            "message": "Existing Click repository verified and reused.",
+        }
+
+    return {
+        **status,
+        "ok": False,
+        "status": "verification_failed",
+        "can_checkout": False,
+        "message": "Repository verification failed.",
     }
 
 
@@ -278,46 +502,192 @@ def run_phase2_validation(
         return {"success": False, "result": None, "error": str(exc)}
 
 
-def resolve_harbor_executable() -> str | None:
-    """Locate the harbor CLI binary in PATH or the active Python environment."""
-    found = shutil.which("harbor")
-    if found:
-        return found
-    candidate = Path(sys.executable).parent / "harbor"
-    if candidate.is_file():
-        return str(candidate)
+def resolve_harbor_executable(python_executable: str | None = None) -> str | None:
+    """Locate the harbor CLI binary in the active Python environment."""
+    py_path = Path(python_executable or sys.executable)
+    for name in ("harbor", "harbor.exe"):
+        candidate = py_path.parent / name
+        if candidate.is_file():
+            return str(candidate)
     return None
 
 
-def check_harbor_prerequisites(task_path: str | Path) -> dict[str, Any]:
-    """Verify harbor CLI, Docker daemon accessibility, task directory, and task.toml."""
-    harbor_bin = resolve_harbor_executable()
+def _is_compatible_harbor_version(version: str | None) -> bool:
+    """Return True if version belongs to the required 0.25.x family."""
+    if not version:
+        return False
+    cleaned = version.strip().lstrip("v")
+    match = re.search(r"(\d+)\.(\d+)(?:\.(\d+))?", cleaned)
+    if not match:
+        return False
+    return int(match.group(1)) == 0 and int(match.group(2)) == 25
+
+
+def check_harbor_installation(python_executable: str | None = None) -> dict[str, Any]:
+    """Check whether harbor==0.25.* and its CLI are installed in the active Python env."""
+    py = str(python_executable or sys.executable)
+    harbor_bin = resolve_harbor_executable(py)
+
+    version: str | None = None
+    # Query package metadata from the target Python interpreter
+    meta_proc = subprocess.run(
+        [py, "-c", "import importlib.metadata as m; print(m.version('harbor'))"],
+        capture_output=True,
+        text=True,
+        shell=False,
+    )
+    if meta_proc.returncode == 0 and meta_proc.stdout.strip():
+        version = meta_proc.stdout.strip()
+    elif harbor_bin:
+        ver_proc = subprocess.run(
+            [harbor_bin, "--version"],
+            capture_output=True,
+            text=True,
+            shell=False,
+        )
+        if ver_proc.returncode == 0:
+            raw = (ver_proc.stdout or ver_proc.stderr).strip()
+            if raw:
+                version = raw.splitlines()[-1].strip()
+
+    installed = bool(harbor_bin and version)
+    compatible = installed and _is_compatible_harbor_version(version)
+
+    if compatible:
+        status = "ready"
+        message = f"Harbor {version} is installed and ready in the active environment."
+    elif not harbor_bin and not version:
+        status = "missing"
+        message = (
+            f"Harbor is not installed in {py}. "
+            f"Install {REQUIRED_HARBOR_SPEC} to enable Harbor validation."
+        )
+    elif not harbor_bin:
+        status = "missing"
+        message = (
+            f"Harbor package ({version}) was found, but the harbor CLI binary is missing "
+            f"in {Path(py).parent}."
+        )
+    else:
+        status = "incompatible"
+        message = (
+            f"Incompatible Harbor version {version or 'unknown'} found; "
+            f"required {REQUIRED_HARBOR_SPEC}."
+        )
+
+    return {
+        "status": status,
+        "installed": installed,
+        "compatible": compatible,
+        "version": version,
+        "required": REQUIRED_HARBOR_SPEC,
+        "harbor_bin": harbor_bin,
+        "python_executable": py,
+        "message": message,
+    }
+
+
+def install_harbor(python_executable: str | None = None) -> dict[str, Any]:
+    """Install harbor==0.25.* into the active Python environment and verify it."""
+    py = str(python_executable or sys.executable)
+    cmd = [py, "-m", "pip", "install", REQUIRED_HARBOR_SPEC]
+    proc = subprocess.run(
+        cmd,
+        capture_output=True,
+        text=True,
+        shell=False,
+    )
+    verification = check_harbor_installation(py)
+    success = proc.returncode == 0 and verification["compatible"]
+    error = None
+    if not success:
+        if proc.returncode != 0:
+            error = proc.stderr.strip() or proc.stdout.strip() or f"pip exited with code {proc.returncode}"
+        else:
+            error = verification["message"]
+
+    return {
+        "success": success,
+        "returncode": proc.returncode,
+        "command": " ".join(cmd),
+        "stdout": proc.stdout,
+        "stderr": proc.stderr,
+        "verification": verification,
+        "error": error,
+    }
+
+
+def check_docker_status() -> dict[str, Any]:
+    """Non-destructively check Docker CLI and daemon availability."""
     docker_bin = shutil.which("docker")
-    docker_ok = False
-    docker_msg = "Docker CLI not found on PATH."
-    if docker_bin:
+    if not docker_bin:
+        return {
+            "available": False,
+            "status": "unavailable",
+            "message": "Docker CLI not found on PATH. Install Docker Desktop to run Harbor.",
+        }
+    try:
         proc = subprocess.run(
             [docker_bin, "info"],
             capture_output=True,
             text=True,
             shell=False,
+            timeout=10,
         )
-        docker_ok = proc.returncode == 0
-        docker_msg = "Docker daemon accessible." if docker_ok else (
-            proc.stderr.strip() or proc.stdout.strip() or "Docker daemon not accessible."
-        )
+    except subprocess.TimeoutExpired:
+        return {
+            "available": False,
+            "status": "daemon_not_running",
+            "message": "Timed out waiting for Docker daemon. Ensure Docker Desktop is running.",
+        }
+
+    if proc.returncode == 0:
+        return {
+            "available": True,
+            "status": "available",
+            "message": "Docker daemon is running and accessible.",
+        }
+    detail = proc.stderr.strip() or proc.stdout.strip() or "Docker daemon is not running."
+    return {
+        "available": False,
+        "status": "daemon_not_running",
+        "message": detail,
+    }
+
+
+def check_harbor_prerequisites(
+    task_path: str | Path,
+    repo_root: str | Path = CLICK_REPO_PATH,
+    python_executable: str | None = None,
+) -> dict[str, Any]:
+    """Verify Harbor 0.25.*, Docker daemon, Click repo, task dir, and task.toml."""
+    harbor_info = check_harbor_installation(python_executable)
+    docker_info = check_docker_status()
+    repo_info = check_repository_status(repo_root)
 
     tp = Path(task_path)
     task_exists = tp.is_dir()
     toml_exists = (tp / "task.toml").is_file() if task_exists else False
 
-    ready = bool(harbor_bin and docker_ok and task_exists and toml_exists)
+    ready = bool(
+        harbor_info["compatible"]
+        and docker_info["available"]
+        and repo_info["verified"]
+        and task_exists
+        and toml_exists
+    )
     return {
         "ready": ready,
-        "harbor_bin": harbor_bin,
-        "harbor_installed": harbor_bin is not None,
-        "docker_accessible": docker_ok,
-        "docker_message": docker_msg,
+        "harbor_bin": harbor_info["harbor_bin"],
+        "harbor_installed": harbor_info["compatible"],
+        "harbor_status": harbor_info["status"],
+        "harbor_version": harbor_info["version"],
+        "harbor_message": harbor_info["message"],
+        "docker_accessible": docker_info["available"],
+        "docker_status": docker_info["status"],
+        "docker_message": docker_info["message"],
+        "repo_verified": repo_info["verified"],
+        "repo_error": repo_info["error"],
         "task_exists": task_exists,
         "task_toml_exists": toml_exists,
         "task_path": str(tp),
@@ -329,9 +699,10 @@ def run_harbor_validation(
     task_path: str | Path,
     agent: str,
     results_root: str | Path = "results/ui-runs",
+    repo_root: str | Path = CLICK_REPO_PATH,
 ) -> dict[str, Any]:
     """Execute a single Harbor run with unique output directory and shell=False."""
-    prereq = check_harbor_prerequisites(task_path)
+    prereq = check_harbor_prerequisites(task_path, repo_root=repo_root)
     if not prereq["ready"]:
         return {
             "success": False,

@@ -10,31 +10,47 @@ The project consists of:
 - **Harbor Task Packages** (`harbor_tasks/`): Five Docker-based Harbor 0.25.x benchmark tasks (`FEAT-001` through `FEAT-005`) with `fail_to_pass.json`, `pass_to_pass.json`, and `tests/test.sh`.
 - **Local Testing Dashboard** (`app.py`): An optional Streamlit UI for running and inspecting the pipeline locally without modifying CLI behavior.
 
-## 2. Installation
+## 2. First-Time Setup
+
+1. Create and activate the virtual environment:
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
+```
+
+2. Install all project dependencies (including `harbor==0.25.*`, `streamlit`, `pytest`, and coverage tools):
+
+```bash
 pip install -r requirements.txt
 ```
 
-For Harbor task validation, install Harbor `0.25.x` and ensure Docker is running:
+3. Verify Harbor installation (or install/verify from the dashboard's **Setup** tab):
 
 ```bash
-pip install "harbor>=0.25.0,<0.26.0"
+harbor --version
+```
+
+4. Install or open Docker Desktop, then verify the daemon is running:
+
+```bash
 docker info
 ```
 
-## 3. Click Repository Setup
-
-Clone `pallets/click` and check out the exact baseline commit:
+5. Set up the Click baseline repository (`pallets/click` at commit `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`). You can do this via the **SET UP / VERIFY CLICK REPOSITORY** button in the dashboard, or manually:
 
 ```bash
 git clone https://github.com/pallets/click.git repository/click
 git -C repository/click checkout cf19179e8e2fd54c601378cec9e0d21bb12b6fb1
 ```
 
-## 4. CLI Execution Commands (Phase 1)
+6. Launch the Streamlit application:
+
+```bash
+streamlit run app.py
+```
+
+## 3. CLI Execution Commands (Phase 1)
 
 Run the full Repository Intelligence pipeline:
 
@@ -48,7 +64,7 @@ Reuse existing coverage output:
 python main.py --repo repository/click --data-dir data --skip-coverage
 ```
 
-## 5. Phase 2 Execution Commands
+## 4. Phase 2 Execution Commands
 
 Generate task specifications, prompts, and regression manifests under `tasks/`:
 
@@ -62,7 +78,7 @@ Validate reference solutions against the baseline worktree:
 python -m src.phase2.pipeline --mode validate --repo repository/click --data-dir data --tasks-dir tasks
 ```
 
-## 6. UI Launch Command
+## 5. UI Launch Command
 
 Start the local Streamlit testing dashboard:
 
@@ -70,12 +86,9 @@ Start the local Streamlit testing dashboard:
 streamlit run app.py
 ```
 
-## 7. Dashboard Sections
+## 6. Dashboard Sections
 
-1. **Repository Configuration**: Verifies `repository/click` against the expected baseline commit (`cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`) using `main.verify_baseline()`.
-2. **Project Tests**: Runs `python -m pytest -q` and displays the command, return code, and full output.
-3. **Repository Intelligence**: Runs `main.run_pipeline()` after warning if the target `data/` directory already contains files, displaying summary metrics and generated JSON file paths.
-4. **Task Specification Generation**: Runs `src.phase2.pipeline.run_specs_stage()` to generate `task_spec.json`, `PROMPT.md`, and `regression_manifest.json` (does not generate full Harbor task packages).
-5. **Reference Solution Validation**: Runs `src.phase2.pipeline.run_validation_stage()` for selected `FEAT-001`–`FEAT-005` tasks and displays red/green feature, regression, and full-suite results.
-6. **Harbor Task Validation**: Checks Harbor CLI and Docker availability, then runs a single `NOP` or `ORACLE` validation into a unique `results/ui-runs/` directory with `--no-delete -y`.
-7. **Results Dashboard**: Scans `results/` for Harbor `result.json` and `verifier/test-stdout.txt` files, distinguishing reward verification, feature test verification, regression test verification, environment errors, and `Not Run`.
+1. **Setup**: Automatic Click repository setup/reuse (`ensure_click_repository()`), Harbor `0.25.x` detection/installation (`check_harbor_installation()` / `install_harbor()`), Docker status (`docker info`), and project-level `pytest` runner.
+2. **Pipeline**: Run Phase 1 Repository Intelligence (`main.run_pipeline()`), Phase 2 Task Specification Generation (`run_specs_stage()`), and Phase 2 Reference Solution Validation (`run_validation_stage()`), with expandable advanced configuration.
+3. **Harbor Validation**: Task selector (`FEAT-001`–`FEAT-005`), agent selector (`NOP` or `ORACLE`), prerequisite checks, and single **Run Validation** execution into `results/ui-runs/`.
+4. **Results**: Summary table of Harbor `result.json` and `verifier/test-stdout.txt` outcomes distinguishing `Verified Pass`, `Failed`, `Env Error`, and `Not Run`.
