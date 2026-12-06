@@ -1,0 +1,9 @@
+[
+  "tests/test_termui.py::test_progressbar_format_pos",
+  "tests/test_termui.py::test_progressbar_format_progress_line",
+  "tests/test_termui.py::test_progressbar_format_progress_line_with_show_func",
+  "tests/test_termui.py::test_progressbar_update",
+  "tests/test_termui.py::test_progressbar_update_with_item_show_func",
+  "tests/test_termui.py::test_progressbar_lands_on_final_position",
+  "tests/test_termui.py::test_progressbar_yields_all_items"
+]

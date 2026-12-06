@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-001-choice-suggestions"
+    },
+    "trial_name": "feat-001-choice-suggestions__xRQPtn6",
+    "trials_dir": "results/final-validation/feat-001-nop/2026-12-06__16-07-31",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "ace4cc67-8931-4e6f-be59-1a3d41ae27eb"
+}

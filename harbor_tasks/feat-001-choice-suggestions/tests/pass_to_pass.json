@@ -1,0 +1,12 @@
+[
+  "tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message",
+  "tests/test_basic.py::test_choice_option",
+  "tests/test_basic.py::test_choice_argument",
+  "tests/test_basic.py::test_choice_argument_enum",
+  "tests/test_basic.py::test_choice_argument_custom_type",
+  "tests/test_basic.py::test_choice_argument_none",
+  "tests/test_basic.py::test_choice_argument_optional_metavar",
+  "tests/test_normalization.py::test_choice_normalization",
+  "tests/test_info_dict.py::test_parameter",
+  "tests/test_imports.py::test_light_imports"
+]

@@ -1,0 +1,55 @@
+=== FEATURE TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled PASSED [ 14%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches PASSED [ 28%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices PASSED [ 42%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value PASSED [ 57%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize PASSED [ 71%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict PASSED [ 85%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import PASSED [100%]
+
+============================== 7 passed in 0.04s ===============================
+=== REGRESSION TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 26 items
+
+tests/test_types/test_Choice.py::test_choice_get_invalid_choice_message PASSED [  3%]
+tests/test_basic.py::test_choice_option PASSED                           [  7%]
+tests/test_basic.py::test_choice_argument PASSED                         [ 11%]
+tests/test_basic.py::test_choice_argument_enum PASSED                    [ 15%]
+tests/test_basic.py::test_choice_argument_custom_type PASSED             [ 19%]
+tests/test_basic.py::test_choice_argument_none PASSED                    [ 23%]
+tests/test_basic.py::test_choice_argument_optional_metavar PASSED        [ 26%]
+tests/test_normalization.py::test_choice_normalization PASSED            [ 30%]
+tests/test_info_dict.py::test_parameter[Func ParamType] PASSED           [ 34%]
+tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType] PASSED    [ 38%]
+tests/test_info_dict.py::test_parameter[STRING ParamType] PASSED         [ 42%]
+tests/test_info_dict.py::test_parameter[Choice ParamType] PASSED         [ 46%]
+tests/test_info_dict.py::test_parameter[DateTime ParamType] PASSED       [ 50%]
+tests/test_info_dict.py::test_parameter[INT ParamType] PASSED            [ 53%]
+tests/test_info_dict.py::test_parameter[IntRange ParamType] PASSED       [ 57%]
+tests/test_info_dict.py::test_parameter[FLOAT ParamType] PASSED          [ 61%]
+tests/test_info_dict.py::test_parameter[FloatRange ParamType] PASSED     [ 65%]
+tests/test_info_dict.py::test_parameter[Bool ParamType] PASSED           [ 69%]
+tests/test_info_dict.py::test_parameter[UUID ParamType] PASSED           [ 73%]
+tests/test_info_dict.py::test_parameter[File ParamType] PASSED           [ 76%]
+tests/test_info_dict.py::test_parameter[Path ParamType] PASSED           [ 80%]
+tests/test_info_dict.py::test_parameter[Tuple ParamType] PASSED          [ 84%]
+tests/test_info_dict.py::test_parameter[Option] PASSED                   [ 88%]
+tests/test_info_dict.py::test_parameter[Flag Option] PASSED              [ 92%]
+tests/test_info_dict.py::test_parameter[Argument] PASSED                 [ 96%]
+tests/test_imports.py::test_light_imports PASSED                         [100%]
+
+============================== 26 passed in 0.09s ==============================
+FEATURE_STATUS=0
+REGRESSION_STATUS=0

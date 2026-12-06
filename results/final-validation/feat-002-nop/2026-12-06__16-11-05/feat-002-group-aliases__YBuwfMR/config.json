@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-002-group-aliases"
+    },
+    "trial_name": "feat-002-group-aliases__YBuwfMR",
+    "trials_dir": "results/final-validation/feat-002-nop/2026-12-06__16-11-05",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "0f2521bc-918d-457d-be46-3ee4ff7f926b"
+}

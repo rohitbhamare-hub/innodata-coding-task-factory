@@ -1,0 +1,91 @@
+=== FEATURE TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_feat_005_feature.py::test_help_formatter_tracks_structured_usage_text_and_sections FAILED [ 33%]
+tests/test_feat_005_feature.py::test_help_formatter_exports_valid_json FAILED [ 66%]
+tests/test_feat_005_feature.py::test_help_formatter_optional_definition_list_sorting_and_command_help FAILED [100%]
+
+=================================== FAILURES ===================================
+________ test_help_formatter_tracks_structured_usage_text_and_sections _________
+
+    def test_help_formatter_tracks_structured_usage_text_and_sections():
+        """[REQ-005-1] Track usage, description text, named sections and definition-list entries."""
+    
+        formatter = HelpFormatter(width=80)
+    
+        formatter.write_usage("tool", "--help")
+        formatter.write_text("A sample command.")
+        with formatter.section("Options"):
+            formatter.write_dl([("--name", "Your name"), ("--count", "Number of items")])
+    
+>       data = formatter.to_dict()
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'to_dict'
+
+tests/test_feat_005_feature.py:17: AttributeError
+____________________ test_help_formatter_exports_valid_json ____________________
+
+    def test_help_formatter_exports_valid_json():
+        """[REQ-005-2] Export structured help as JSON matching to_dict()."""
+    
+        formatter = HelpFormatter(width=80)
+    
+        formatter.write_usage("tool", "--help")
+        formatter.write_text("A sample command.")
+        with formatter.section("Options"):
+            formatter.write_dl([("--name", "Your name")])
+    
+>       data = formatter.to_dict()
+               ^^^^^^^^^^^^^^^^^
+E       AttributeError: 'HelpFormatter' object has no attribute 'to_dict'
+
+tests/test_feat_005_feature.py:41: AttributeError
+____ test_help_formatter_optional_definition_list_sorting_and_command_help _____
+
+    def test_help_formatter_optional_definition_list_sorting_and_command_help():
+        """[REQ-005-3] Preserve insertion order by default and support optional deterministic sorting."""
+    
+        formatter = HelpFormatter(width=80)
+        formatter.write_dl([("zebra", "Last"), ("apple", "First")])
+    
+        default_output = formatter.getvalue()
+        assert default_output.index("zebra") < default_output.index("apple")
+    
+>       sorted_formatter = HelpFormatter(width=80, sort_dl=True)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: HelpFormatter.__init__() got an unexpected keyword argument 'sort_dl'
+
+tests/test_feat_005_feature.py:62: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feat_005_feature.py::test_help_formatter_tracks_structured_usage_text_and_sections
+FAILED tests/test_feat_005_feature.py::test_help_formatter_exports_valid_json
+FAILED tests/test_feat_005_feature.py::test_help_formatter_optional_definition_list_sorting_and_command_help
+============================== 3 failed in 0.02s ===============================
+=== REGRESSION TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_formatting.py::test_basic_functionality PASSED                [  9%]
+tests/test_formatting.py::test_formatting_empty_help_lines PASSED        [ 18%]
+tests/test_formatting.py::test_formatting_usage_error_nested PASSED      [ 27%]
+tests/test_formatting.py::test_help_formatter_write_text PASSED          [ 36%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-default-prefix] PASSED [ 45%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-custom-prefix] PASSED [ 54%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-indented] PASSED [ 63%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-long-prog] PASSED [ 72%]
+tests/test_formatting.py::test_help_formatter_write_usage[with-args-default-prefix] PASSED [ 81%]
+tests/test_formatting.py::test_command_write_usage_no_args[empty-options-metavar-no-params] PASSED [ 90%]
+tests/test_formatting.py::test_command_write_usage_no_args[none-options-metavar-no-params] PASSED [100%]
+
+============================== 11 passed in 0.02s ==============================
+FEATURE_STATUS=1
+REGRESSION_STATUS=0

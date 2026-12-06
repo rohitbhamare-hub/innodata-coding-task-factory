@@ -1,0 +1,9 @@
+[
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict",
+  "tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import"
+]

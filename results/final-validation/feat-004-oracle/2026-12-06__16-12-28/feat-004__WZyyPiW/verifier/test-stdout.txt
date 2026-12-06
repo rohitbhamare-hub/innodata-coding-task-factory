@@ -1,0 +1,51 @@
+=== FEATURE TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feat_004_feature.py::test_datetime_default_behaviour_and_metadata_preserved PASSED [ 12%]
+tests/test_feat_004_feature.py::test_datetime_default_tzinfo_attached_to_naive_parsed_value PASSED [ 25%]
+tests/test_feat_004_feature.py::test_datetime_preserves_existing_offset_on_aware_value PASSED [ 37%]
+tests/test_feat_004_feature.py::test_datetime_direct_datetime_input_naive_and_aware PASSED [ 50%]
+tests/test_feat_004_feature.py::test_datetime_configured_formats_tried_before_iso8601 PASSED [ 62%]
+tests/test_feat_004_feature.py::test_datetime_allow_iso8601_with_trailing_z_python310_compat PASSED [ 75%]
+tests/test_feat_004_feature.py::test_datetime_allow_iso8601_get_metavar_and_error_message PASSED [ 87%]
+tests/test_feat_004_feature.py::test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true PASSED [100%]
+
+============================== 8 passed in 0.02s ===============================
+=== REGRESSION TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 21 items
+
+tests/test_basic.py::test_datetime_argument_optional_metavar PASSED      [  4%]
+tests/test_basic.py::test_datetime_option_default PASSED                 [  9%]
+tests/test_basic.py::test_datetime_option_custom PASSED                  [ 14%]
+tests/test_info_dict.py::test_parameter[Func ParamType] PASSED           [ 19%]
+tests/test_info_dict.py::test_parameter[UNPROCESSED ParamType] PASSED    [ 23%]
+tests/test_info_dict.py::test_parameter[STRING ParamType] PASSED         [ 28%]
+tests/test_info_dict.py::test_parameter[Choice ParamType] PASSED         [ 33%]
+tests/test_info_dict.py::test_parameter[DateTime ParamType] PASSED       [ 38%]
+tests/test_info_dict.py::test_parameter[INT ParamType] PASSED            [ 42%]
+tests/test_info_dict.py::test_parameter[IntRange ParamType] PASSED       [ 47%]
+tests/test_info_dict.py::test_parameter[FLOAT ParamType] PASSED          [ 52%]
+tests/test_info_dict.py::test_parameter[FloatRange ParamType] PASSED     [ 57%]
+tests/test_info_dict.py::test_parameter[Bool ParamType] PASSED           [ 61%]
+tests/test_info_dict.py::test_parameter[UUID ParamType] PASSED           [ 66%]
+tests/test_info_dict.py::test_parameter[File ParamType] PASSED           [ 71%]
+tests/test_info_dict.py::test_parameter[Path ParamType] PASSED           [ 76%]
+tests/test_info_dict.py::test_parameter[Tuple ParamType] PASSED          [ 80%]
+tests/test_info_dict.py::test_parameter[Option] PASSED                   [ 85%]
+tests/test_info_dict.py::test_parameter[Flag Option] PASSED              [ 90%]
+tests/test_info_dict.py::test_parameter[Argument] PASSED                 [ 95%]
+tests/test_imports.py::test_light_imports PASSED                         [100%]
+
+============================== 21 passed in 0.08s ==============================
+FEATURE_STATUS=0
+REGRESSION_STATUS=0

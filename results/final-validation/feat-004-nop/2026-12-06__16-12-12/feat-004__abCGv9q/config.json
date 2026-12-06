@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-004"
+    },
+    "trial_name": "feat-004__abCGv9q",
+    "trials_dir": "results/final-validation/feat-004-nop/2026-12-06__16-12-12",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "45155572-e36f-4717-9157-64a34c4ac220"
+}

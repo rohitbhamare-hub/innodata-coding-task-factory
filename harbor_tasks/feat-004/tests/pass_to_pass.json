@@ -1,0 +1,7 @@
+[
+  "tests/test_basic.py::test_datetime_argument_optional_metavar",
+  "tests/test_basic.py::test_datetime_option_default",
+  "tests/test_basic.py::test_datetime_option_custom",
+  "tests/test_info_dict.py::test_parameter",
+  "tests/test_imports.py::test_light_imports"
+]

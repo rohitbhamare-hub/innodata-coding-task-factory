@@ -1,0 +1,14 @@
+{
+    "job_name": "2026-12-06__16-07-31",
+    "jobs_dir": "results/final-validation/feat-001-nop",
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-001-choice-suggestions"
+        }
+    ]
+}

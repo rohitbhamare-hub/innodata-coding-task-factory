@@ -1,0 +1,55 @@
+=== FEATURE TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_feat_003_feature.py::test_progressbar_show_rate_default_false_preserves_output PASSED [ 16%]
+tests/test_feat_003_feature.py::test_progressbar_format_rate_fake_clock_and_one_decimal PASSED [ 33%]
+tests/test_feat_003_feature.py::test_progressbar_format_rate_zero_pos_and_zero_elapsed_guard PASSED [ 50%]
+tests/test_feat_003_feature.py::test_progressbar_rate_custom_unit_and_indeterminate_length PASSED [ 66%]
+tests/test_feat_003_feature.py::test_progressbar_rate_visible_after_completion_and_before_item_show_func PASSED [ 83%]
+tests/test_feat_003_feature.py::test_progressbar_format_pos_unchanged_with_custom_unit PASSED [100%]
+
+============================== 6 passed in 0.02s ===============================
+=== REGRESSION TESTS ===
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 27 items
+
+tests/test_termui.py::test_progressbar_format_pos[0-5] PASSED            [  3%]
+tests/test_termui.py::test_progressbar_format_pos[-1-1] PASSED           [  7%]
+tests/test_termui.py::test_progressbar_format_pos[5-5] PASSED            [ 11%]
+tests/test_termui.py::test_progressbar_format_pos[6-5] PASSED            [ 14%]
+tests/test_termui.py::test_progressbar_format_pos[4-0] PASSED            [ 18%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-True-True-0-  [--------]  0/0    0%] PASSED [ 22%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-True-0-  [--------]  0/0] PASSED [ 25%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]0] PASSED [ 29%]
+tests/test_termui.py::test_progressbar_format_progress_line[0-False-False-0-  [--------]1] PASSED [ 33%]
+tests/test_termui.py::test_progressbar_format_progress_line[8-True-True-8-  [########]  8/8  100%] PASSED [ 37%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[test] PASSED [ 40%]
+tests/test_termui.py::test_progressbar_format_progress_line_with_show_func[None] PASSED [ 44%]
+tests/test_termui.py::test_progressbar_update PASSED                     [ 48%]
+tests/test_termui.py::test_progressbar_update_with_item_show_func PASSED [ 51%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-1] PASSED [ 55%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-2] PASSED [ 59%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-3] PASSED [ 62%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-7] PASSED [ 66%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-20] PASSED [ 70%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[iterate-25] PASSED [ 74%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-1] PASSED [ 77%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-2] PASSED [ 81%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-3] PASSED [ 85%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-7] PASSED [ 88%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-20] PASSED [ 92%]
+tests/test_termui.py::test_progressbar_lands_on_final_position[update-25] PASSED [ 96%]
+tests/test_termui.py::test_progressbar_yields_all_items PASSED           [100%]
+
+============================== 27 passed in 0.12s ==============================
+FEATURE_STATUS=0
+REGRESSION_STATUS=0

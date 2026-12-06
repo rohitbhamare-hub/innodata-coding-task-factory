@@ -1,0 +1,11 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-003-progressbar-rate"
+    },
+    "trial_name": "feat-003-progressbar-rate__a9Y4hr6",
+    "trials_dir": "results/final-validation/feat-003-nop/2026-12-06__16-11-39",
+    "agent": {
+        "name": "nop"
+    },
+    "job_id": "a5781d33-5353-4eb2-af8d-bc540659d81e"
+}

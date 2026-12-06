@@ -1,0 +1,10 @@
+[
+  "tests/test_feat_004_feature.py::test_datetime_default_behaviour_and_metadata_preserved",
+  "tests/test_feat_004_feature.py::test_datetime_default_tzinfo_attached_to_naive_parsed_value",
+  "tests/test_feat_004_feature.py::test_datetime_preserves_existing_offset_on_aware_value",
+  "tests/test_feat_004_feature.py::test_datetime_direct_datetime_input_naive_and_aware",
+  "tests/test_feat_004_feature.py::test_datetime_configured_formats_tried_before_iso8601",
+  "tests/test_feat_004_feature.py::test_datetime_allow_iso8601_with_trailing_z_python310_compat",
+  "tests/test_feat_004_feature.py::test_datetime_allow_iso8601_get_metavar_and_error_message",
+  "tests/test_feat_004_feature.py::test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true"
+]

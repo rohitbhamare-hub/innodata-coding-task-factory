@@ -68,3 +68,42 @@ def test_committed_tasks_directory_matches_spec_stage() -> None:
         assert (task_dir / "task_spec.json").is_file()
         assert (task_dir / "PROMPT.md").is_file()
         assert (task_dir / "regression_manifest.json").is_file()
+
+
+def test_feat_005_resolves_help_formatter_candidate_and_preserves_others(tmp_path: Path) -> None:
+    tasks_out = tmp_path / "tasks"
+    run_specs_stage(
+        repo_root=Path("repository/click"),
+        data_dir=Path("data"),
+        tasks_root=tasks_out,
+    )
+
+    spec_005 = json.loads(
+        (tasks_out / "FEAT-005" / "task_spec.json").read_text(encoding="utf-8")
+    )
+    committed_005 = json.loads(
+        Path("tasks/FEAT-005/task_spec.json").read_text(encoding="utf-8")
+    )
+
+    assert spec_005["task_id"] == "FEAT-005"
+    assert spec_005["title"] == "Configurable command ordering and JSON help export in HelpFormatter"
+    assert spec_005["difficulty"] == "medium"
+    assert spec_005["scope"]["target_files"] == [
+        "src/click/formatting.py",
+        "src/click/core.py",
+    ]
+    assert [r["id"] for r in spec_005["requirements"]] == [
+        "REQ-005-1",
+        "REQ-005-2",
+        "REQ-005-3",
+    ]
+    assert spec_005 == committed_005
+
+    for feat_id in ("FEAT-001", "FEAT-002", "FEAT-003", "FEAT-004"):
+        regen = json.loads(
+            (tasks_out / feat_id / "task_spec.json").read_text(encoding="utf-8")
+        )
+        committed = json.loads(
+            Path(f"tasks/{feat_id}/task_spec.json").read_text(encoding="utf-8")
+        )
+        assert regen == committed

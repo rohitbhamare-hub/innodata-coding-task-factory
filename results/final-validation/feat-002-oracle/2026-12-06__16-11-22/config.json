@@ -1,0 +1,8 @@
+{
+    "jobs_dir": "results/final-validation/feat-002-oracle",
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-002-group-aliases"
+        }
+    ]
+}

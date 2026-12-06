@@ -41,11 +41,15 @@ def load_phase2_inputs(
     if "FEAT-006" in selected or "FEAT-007" in selected:
         raise ValueError("Excluded/reserve feature IDs must not appear in selected_features.")
 
+    features = decisions_data.get("features", {})
     for feat_id in selected:
-        if feat_id not in approved_by_id:
-            raise KeyError(f"Selected feature {feat_id} not found in final_approved_features.")
-        if feat_id not in decisions_data.get("features", {}):
+        if feat_id not in features:
             raise KeyError(f"Selected feature {feat_id} missing from phase2_decisions.json.")
+        candidate_id = features[feat_id].get("source_candidate_id", feat_id)
+        if candidate_id not in approved_by_id:
+            raise KeyError(
+                f"Source candidate {candidate_id} for {feat_id} not found in final_approved_features."
+            )
 
     return {
         "approved_by_id": approved_by_id,
@@ -197,10 +201,12 @@ def generate_all_specs(
     generated: dict[str, dict[str, Path]] = {}
 
     for feat_id in decisions["selected_features"]:
+        decision_entry = decisions["features"][feat_id]
+        candidate_id = decision_entry.get("source_candidate_id", feat_id)
         spec = build_task_spec(
             feature_id=feat_id,
-            approved_feature=inputs["approved_by_id"][feat_id],
-            decision_entry=decisions["features"][feat_id],
+            approved_feature=inputs["approved_by_id"][candidate_id],
+            decision_entry=decision_entry,
             baseline=baseline,
             ast_data=inputs["ast_data"],
             test_data=inputs["test_data"],
