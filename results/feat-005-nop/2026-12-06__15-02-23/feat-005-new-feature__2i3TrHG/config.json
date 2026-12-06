@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-005-new-feature"
+    },
+    "trial_name": "feat-005-new-feature__2i3TrHG",
+    "trials_dir": "results/feat-005-nop/2026-12-06__15-02-23",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "99643584-5d8e-44f8-a9a4-7d45e2394b74"
+}

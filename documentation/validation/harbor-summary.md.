@@ -1,0 +1,37 @@
+# Harbor Validation Summary
+
+## Project Information
+
+- Target repository: pallets/click
+- Baseline commit: `cf19179e8e2fd54c601378cec9e0d21bb12b6fb1`
+- Harbor version: 0.25.x
+- Test environment: Docker
+
+## Project-Level Tests
+
+- Command: `python -m pytest -q`
+- Expected result: 28 passed
+
+## Harbor Validation Matrix
+
+| Feature | NOP Reward | Oracle Reward | Exceptions | Status |
+|---|---:|---:|---:|---|
+| FEAT-001 Choice Suggestions | 0.0 | 1.0 | 0 | Detailed check pending |
+| FEAT-002 Group Aliases | Pending | Pending | Pending | Pending |
+| FEAT-003 ProgressBar Rate | Pending | Pending | Pending | Pending |
+| FEAT-004 DateTime Timezone | Pending | Pending | Pending | Pending |
+| FEAT-005 New Feature | Pending | 1.0 | Pending | Pending |
+
+## Test Verification
+
+For each task, verify:
+
+- NOP: feature tests fail.
+- NOP: existing regression tests pass.
+- Oracle: feature tests pass.
+- Oracle: existing regression tests pass.
+- No environment exceptions occur.
+
+## Result Locations
+
+Harbor execution results are stored in the project's `results/` directory.

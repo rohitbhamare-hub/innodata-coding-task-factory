@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-003-progressbar-rate"
+    },
+    "trial_name": "feat-003-progressbar-rate__39gfgJT",
+    "trials_dir": "results/feat-003-nop/2026-12-05__16-52-58",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "f1d3241f-9705-4e35-ac9c-fc27786b8034"
+}

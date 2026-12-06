@@ -1,0 +1,395 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 10 items
+
+tests/test_types/test_feat_002_feature.py::test_group_aliases_canonical_list_commands_and_to_info_dict FAILED [ 10%]
+tests/test_types/test_feat_002_feature.py::test_group_add_command_with_aliases_and_invocation FAILED [ 20%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_reject_collisions_atomically FAILED [ 30%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_reject_self_duplicate_and_empty FAILED [ 40%]
+tests/test_types/test_feat_002_feature.py::test_group_command_and_group_decorators_with_aliases_and_no_parens FAILED [ 50%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_nested_groups_and_chain_invocation FAILED [ 60%]
+tests/test_types/test_feat_002_feature.py::test_group_resolve_command_canonical_invoked_subcommand_and_info_name FAILED [ 70%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_token_normalization_and_unknown_suggestions FAILED [ 80%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_help_formatting_and_hidden_exclusion FAILED [ 90%]
+tests/test_types/test_feat_002_feature.py::test_group_aliases_shell_completion_and_hidden_exclusion FAILED [100%]
+
+=================================== FAILURES ===================================
+_________ test_group_aliases_canonical_list_commands_and_to_info_dict __________
+
+    def test_group_aliases_canonical_list_commands_and_to_info_dict() -> None:
+        """[REQ-002-1] [REQ-002-7] Group._aliases stores aliases separately; commands, list_commands, and to_info_dict stay canonical."""
+        grp = click.Group("cli")
+>       assert grp._aliases == {}
+               ^^^^^^^^^^^^
+E       AttributeError: 'Group' object has no attribute '_aliases'
+
+tests/test_types/test_feat_002_feature.py:14: AttributeError
+______________ test_group_add_command_with_aliases_and_invocation ______________
+
+runner = <click.testing.CliRunner object at 0xffffae479010>
+
+    def test_group_add_command_with_aliases_and_invocation(runner) -> None:
+        """[REQ-002-2] [REQ-002-4] add_command(..., aliases=...) registers aliases and resolves via get_command/invoke."""
+        grp = click.Group("cli")
+    
+        @click.command("status")
+        def status_cmd() -> None:
+            click.echo("status ok")
+    
+>       grp.add_command(status_cmd, name="state", aliases=["st", "stat"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_types/test_feat_002_feature.py:40: TypeError
+_______________ test_group_aliases_reject_collisions_atomically ________________
+
+    def test_group_aliases_reject_collisions_atomically() -> None:
+        """[REQ-002-2] Collisions raise ValueError and never partially mutate Group.commands or Group._aliases."""
+        grp = click.Group("cli")
+        cmd_a = click.Command("checkout")
+        cmd_b = click.Command("commit")
+>       grp.add_command(cmd_a, aliases=["co"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_types/test_feat_002_feature.py:59: TypeError
+______________ test_group_aliases_reject_self_duplicate_and_empty ______________
+
+    def test_group_aliases_reject_self_duplicate_and_empty() -> None:
+        """[REQ-002-2] Self-aliases, duplicate aliases, empty/whitespace aliases, and str aliases are rejected."""
+        grp = click.Group("cli")
+    
+        with pytest.raises(ValueError):
+>           grp.add_command(click.Command("run"), aliases=["run"])
+E           TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_types/test_feat_002_feature.py:90: TypeError
+______ test_group_command_and_group_decorators_with_aliases_and_no_parens ______
+
+runner = <click.testing.CliRunner object at 0xffffae479640>
+
+    def test_group_command_and_group_decorators_with_aliases_and_no_parens(runner) -> None:
+        """[REQ-002-3] Group.command() and Group.group() support aliases while preserving no-parens usage."""
+    
+        @click.group()
+        def cli() -> None:
+            pass
+    
+>       @cli.command(aliases=["ls", "list"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_feat_002_feature.py:115: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_command_and_group_decorators_with_aliases_and_no_parens.<locals>.show at 0xffffae0a84a0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+____________ test_group_aliases_nested_groups_and_chain_invocation _____________
+
+runner = <click.testing.CliRunner object at 0xffffae4793d0>
+
+    def test_group_aliases_nested_groups_and_chain_invocation(runner) -> None:
+        """[REQ-002-4] Aliases work across nested groups and chain=True groups."""
+    
+        @click.group(chain=True)
+        def cli() -> None:
+            pass
+    
+>       @cli.command(aliases=["b"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_feat_002_feature.py:152: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_aliases_nested_groups_and_chain_invocation.<locals>.build at 0xffffae0a9120>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+____ test_group_resolve_command_canonical_invoked_subcommand_and_info_name _____
+
+runner = <click.testing.CliRunner object at 0xffffae2fb830>
+
+    def test_group_resolve_command_canonical_invoked_subcommand_and_info_name(runner) -> None:
+        """[REQ-002-5] resolve_command returns canonical name so ctx.invoked_subcommand and ctx.info_name are canonical."""
+        observed: dict[str, str | None] = {}
+    
+        @click.group()
+        @click.pass_context
+        def cli(ctx: click.Context) -> None:
+            observed["invoked_subcommand"] = ctx.invoked_subcommand
+    
+        @click.command("orig")
+        @click.pass_context
+        def sub(ctx: click.Context) -> None:
+            observed["sub_info_name"] = ctx.info_name
+            click.echo(f"ran:{ctx.info_name}")
+    
+>       cli.add_command(sub, name="deploy", aliases=["d", "dep"])
+E       TypeError: Group.add_command() got an unexpected keyword argument 'aliases'
+
+tests/test_types/test_feat_002_feature.py:196: TypeError
+________ test_group_aliases_token_normalization_and_unknown_suggestions ________
+
+runner = <click.testing.CliRunner object at 0xffffae2fbb90>
+
+    def test_group_aliases_token_normalization_and_unknown_suggestions(runner) -> None:
+        """[REQ-002-5] Token normalization resolves normalized aliases and NoSuchCommand suggests aliases."""
+    
+        @click.group(context_settings={"token_normalize_func": str.lower})
+        def cli() -> None:
+            pass
+    
+>       @cli.command(aliases=["chk", "co"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_feat_002_feature.py:215: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_aliases_token_normalization_and_unknown_suggestions.<locals>.checkout at 0xffffae0aa0c0>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+___________ test_group_aliases_help_formatting_and_hidden_exclusion ____________
+
+runner = <click.testing.CliRunner object at 0xffffae2fd520>
+
+    def test_group_aliases_help_formatting_and_hidden_exclusion(runner) -> None:
+        """[REQ-002-6] Help shows 'canonical (alias1, alias2)', adjusts width, and hides hidden commands."""
+    
+        @click.group()
+        def cli() -> None:
+            pass
+    
+>       @cli.command(aliases=["co", "chk"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_feat_002_feature.py:235: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_aliases_help_formatting_and_hidden_exclusion.<locals>.checkout at 0xffffae0a9940>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+___________ test_group_aliases_shell_completion_and_hidden_exclusion ___________
+
+    def test_group_aliases_shell_completion_and_hidden_exclusion() -> None:
+        """[REQ-002-7] Shell completion includes non-hidden aliases and excludes hidden commands' aliases."""
+    
+        @click.group()
+        def cli() -> None:
+            pass
+    
+>       @cli.command(aliases=["co", "chk"])
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests/test_types/test_feat_002_feature.py:262: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+src/click/core.py:1853: in decorator
+    cmd: Command = command(*args, **kwargs)(f)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+f = <function test_group_aliases_shell_completion_and_hidden_exclusion.<locals>.checkout at 0xffffae0aa340>
+
+    def decorator(f: _AnyCallable) -> CmdType:
+        if isinstance(f, Command):
+            raise TypeError("Attempted to convert a callback into a command twice.")
+    
+        attr_params = attrs.pop("params", None)
+        params = attr_params if attr_params is not None else []
+    
+        try:
+            decorator_params = f.__click_params__  # type: ignore
+        except AttributeError:
+            pass
+        else:
+            del f.__click_params__  # type: ignore
+            params.extend(reversed(decorator_params))
+    
+        if attrs.get("help") is None:
+            attrs["help"] = f.__doc__
+    
+        if t.TYPE_CHECKING:
+            assert cls is not None
+            assert not callable(name)
+    
+        if name is not None:
+            cmd_name = name
+        else:
+            cmd_name = f.__name__.lower().replace("_", "-")
+            cmd_left, sep, suffix = cmd_name.rpartition("-")
+    
+            if sep and suffix in {"command", "cmd", "group", "grp"}:
+                cmd_name = cmd_left
+    
+>       cmd = cls(name=cmd_name, callback=f, params=params, **attrs)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Command.__init__() got an unexpected keyword argument 'aliases'
+
+src/click/decorators.py:248: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_canonical_list_commands_and_to_info_dict
+FAILED tests/test_types/test_feat_002_feature.py::test_group_add_command_with_aliases_and_invocation
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_reject_collisions_atomically
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_reject_self_duplicate_and_empty
+FAILED tests/test_types/test_feat_002_feature.py::test_group_command_and_group_decorators_with_aliases_and_no_parens
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_nested_groups_and_chain_invocation
+FAILED tests/test_types/test_feat_002_feature.py::test_group_resolve_command_canonical_invoked_subcommand_and_info_name
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_token_normalization_and_unknown_suggestions
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_help_formatting_and_hidden_exclusion
+FAILED tests/test_types/test_feat_002_feature.py::test_group_aliases_shell_completion_and_hidden_exclusion
+============================== 10 failed in 0.15s ==============================

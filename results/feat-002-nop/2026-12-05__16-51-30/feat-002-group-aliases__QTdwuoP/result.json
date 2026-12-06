@@ -1,0 +1,120 @@
+{
+    "id": "b0e9125d-7772-4296-a23a-4916c9974143",
+    "task_name": "innodata/feat-002-group-aliases",
+    "trial_name": "feat-002-group-aliases__QTdwuoP",
+    "trial_uri": "file:///Users/rohitbhamare/Documents/innodata-coding-task-factory/results/feat-002-nop/2026-12-05__16-51-30/feat-002-group-aliases__QTdwuoP",
+    "task_id": {
+        "path": "harbor_tasks/feat-002-group-aliases"
+    },
+    "source": null,
+    "task_checksum": "49fee8f466a05e689ba91d4dafbf86209a0ceb6e5fc8eaed596a3f0692cdcc0d",
+    "config": {
+        "task": {
+            "path": "harbor_tasks/feat-002-group-aliases",
+            "git_url": null,
+            "git_commit_id": null,
+            "name": null,
+            "ref": null,
+            "overwrite": false,
+            "download_dir": null,
+            "source": null
+        },
+        "trial_name": "feat-002-group-aliases__QTdwuoP",
+        "trials_dir": "results/feat-002-nop/2026-12-05__16-51-30",
+        "install_only": false,
+        "timeout_multiplier": 1.0,
+        "agent_timeout_multiplier": null,
+        "verifier_timeout_multiplier": null,
+        "agent_setup_timeout_multiplier": null,
+        "environment_build_timeout_multiplier": null,
+        "agent": {
+            "name": "nop",
+            "import_path": null,
+            "model_name": null,
+            "base_url": null,
+            "model_api_key_name": null,
+            "model_api_format": null,
+            "skip_model_parsing": false,
+            "n_concurrent": null,
+            "concurrency_group": null,
+            "skills": [],
+            "override_timeout_sec": null,
+            "override_setup_timeout_sec": null,
+            "max_timeout_sec": null,
+            "resume_trajectory": false,
+            "load_trajectory": null,
+            "extra_allowed_hosts": [],
+            "kwargs": {},
+            "mcp_servers": []
+        },
+        "user_agent": null,
+        "environment": {
+            "type": "docker",
+            "import_path": null,
+            "force_build": false,
+            "delete": false,
+            "stream": false,
+            "cpu_enforcement_policy": "auto",
+            "memory_enforcement_policy": "auto",
+            "override_cpus": null,
+            "override_memory_mb": null,
+            "override_storage_mb": null,
+            "override_gpus": null,
+            "override_tpu": null,
+            "mounts": null,
+            "extra_docker_compose": [],
+            "kwargs": {},
+            "extra_allowed_hosts": []
+        },
+        "verifier": {
+            "override_timeout_sec": null,
+            "max_timeout_sec": null,
+            "disable": false
+        },
+        "artifacts": [],
+        "extra_instruction_paths": [],
+        "extra_instructions": [],
+        "job_id": "1d24715b-777a-4ddc-8e27-40971e23f8ee",
+        "source_trial": null
+    },
+    "agent_info": {
+        "name": "nop",
+        "version": "1.0.0",
+        "model_info": null
+    },
+    "agent_result": {
+        "n_input_tokens": null,
+        "n_cache_tokens": null,
+        "n_output_tokens": null,
+        "cost_usd": null,
+        "model_usage": null,
+        "rollout_details": null,
+        "metadata": null
+    },
+    "verifier_result": {
+        "rewards": {
+            "reward": 0.0
+        }
+    },
+    "verifier_environment_mode": "separate",
+    "exception_info": null,
+    "started_at": "2026-12-05T11:21:30.639677Z",
+    "finished_at": "2026-12-05T11:21:53.863897Z",
+    "environment_setup": {
+        "started_at": "2026-12-05T11:21:30.749973Z",
+        "finished_at": "2026-12-05T11:21:33.866405Z"
+    },
+    "agent_setup": {
+        "started_at": "2026-12-05T11:21:33.866500Z",
+        "finished_at": "2026-12-05T11:21:33.866579Z"
+    },
+    "agent_execution": {
+        "started_at": "2026-12-05T11:21:33.866823Z",
+        "finished_at": "2026-12-05T11:21:33.867582Z"
+    },
+    "verifier": {
+        "started_at": "2026-12-05T11:21:37.492978Z",
+        "finished_at": "2026-12-05T11:21:53.863851Z"
+    },
+    "step_results": null
+}

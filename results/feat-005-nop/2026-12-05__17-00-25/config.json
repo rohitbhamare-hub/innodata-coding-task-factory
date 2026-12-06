@@ -1,0 +1,18 @@
+{
+    "job_name": "2026-12-05__17-00-25",
+    "jobs_dir": "results/feat-005-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-005-new-feature"
+        }
+    ]
+}

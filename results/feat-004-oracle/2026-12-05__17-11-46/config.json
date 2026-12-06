@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results/feat-004-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-004"
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+{
+    "jobs_dir": "results/feat-003-nop",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "agents": [
+        {
+            "name": "nop"
+        }
+    ],
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-003-progressbar-rate"
+        }
+    ]
+}

@@ -1,0 +1,16 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled PASSED [ 14%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches PASSED [ 28%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices PASSED [ 42%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value PASSED [ 57%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize PASSED [ 71%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict PASSED [ 85%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import PASSED [100%]
+
+============================== 7 passed in 0.04s ===============================

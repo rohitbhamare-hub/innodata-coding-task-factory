@@ -1,0 +1,12 @@
+{
+    "jobs_dir": "results/feat-002-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-002-group-aliases"
+        }
+    ]
+}

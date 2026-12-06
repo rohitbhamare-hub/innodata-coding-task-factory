@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-003-progressbar-rate"
+    },
+    "trial_name": "feat-003-progressbar-rate__3e4kRz2",
+    "trials_dir": "results/feat-003-oracle/2026-12-05__17-09-24",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "d8c7c06b-b02b-49a9-ac11-a1a327830d67"
+}

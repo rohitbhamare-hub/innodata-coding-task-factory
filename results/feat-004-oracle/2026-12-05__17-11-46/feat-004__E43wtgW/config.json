@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-004"
+    },
+    "trial_name": "feat-004__E43wtgW",
+    "trials_dir": "results/feat-004-oracle/2026-12-05__17-11-46",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "c06f1923-5417-4841-a9d4-17ab258b4714"
+}

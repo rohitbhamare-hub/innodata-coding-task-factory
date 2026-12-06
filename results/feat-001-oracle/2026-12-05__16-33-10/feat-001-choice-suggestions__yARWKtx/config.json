@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-001-choice-suggestions"
+    },
+    "trial_name": "feat-001-choice-suggestions__yARWKtx",
+    "trials_dir": "results/feat-001-oracle/2026-12-05__16-33-10",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "02f61ae6-4690-4a65-b6e6-373ebeee867e"
+}

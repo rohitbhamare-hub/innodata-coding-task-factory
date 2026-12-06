@@ -1,0 +1,114 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 8 items
+
+tests/test_feat_004_feature.py::test_datetime_default_behaviour_and_metadata_preserved FAILED [ 12%]
+tests/test_feat_004_feature.py::test_datetime_default_tzinfo_attached_to_naive_parsed_value FAILED [ 25%]
+tests/test_feat_004_feature.py::test_datetime_preserves_existing_offset_on_aware_value FAILED [ 37%]
+tests/test_feat_004_feature.py::test_datetime_direct_datetime_input_naive_and_aware FAILED [ 50%]
+tests/test_feat_004_feature.py::test_datetime_configured_formats_tried_before_iso8601 FAILED [ 62%]
+tests/test_feat_004_feature.py::test_datetime_allow_iso8601_with_trailing_z_python310_compat FAILED [ 75%]
+tests/test_feat_004_feature.py::test_datetime_allow_iso8601_get_metavar_and_error_message FAILED [ 87%]
+tests/test_feat_004_feature.py::test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true FAILED [100%]
+
+=================================== FAILURES ===================================
+____________ test_datetime_default_behaviour_and_metadata_preserved ____________
+
+runner = <click.testing.CliRunner object at 0xffff85db0830>
+
+    def test_datetime_default_behaviour_and_metadata_preserved(runner) -> None:
+        """[REQ-004-1] [REQ-004-6] [REQ-004-7] Defaults preserve naive parsing, metavar, error, and info dict."""
+        dt_type = click.DateTime()
+>       assert dt_type.tzinfo is None
+               ^^^^^^^^^^^^^^
+E       AttributeError: 'DateTime' object has no attribute 'tzinfo'
+
+tests/test_feat_004_feature.py:15: AttributeError
+_________ test_datetime_default_tzinfo_attached_to_naive_parsed_value __________
+
+runner = <click.testing.CliRunner object at 0xffff85db1640>
+
+    def test_datetime_default_tzinfo_attached_to_naive_parsed_value(runner) -> None:
+        """[REQ-004-1] [REQ-004-2] Configured tzinfo is attached to naive parsed datetimes."""
+        ist = timezone(timedelta(hours=5, minutes=30))
+>       dt_type = click.DateTime(tzinfo=ist)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'tzinfo'
+
+tests/test_feat_004_feature.py:49: TypeError
+____________ test_datetime_preserves_existing_offset_on_aware_value ____________
+
+    def test_datetime_preserves_existing_offset_on_aware_value() -> None:
+        """[REQ-004-2] Already-aware parsed datetimes preserve their existing offset even when tzinfo is set."""
+        default_tz = timezone.utc
+>       dt_type = click.DateTime(
+            formats=["%Y-%m-%dT%H:%M:%S%z"],
+            tzinfo=default_tz,
+            allow_iso8601=True,
+        )
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'tzinfo'
+
+tests/test_feat_004_feature.py:65: TypeError
+_____________ test_datetime_direct_datetime_input_naive_and_aware ______________
+
+    def test_datetime_direct_datetime_input_naive_and_aware() -> None:
+        """[REQ-004-3] Direct datetime instances follow attach-naive / preserve-aware rules."""
+        ist = timezone(timedelta(hours=5, minutes=30))
+>       dt_with_tz = click.DateTime(tzinfo=ist)
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'tzinfo'
+
+tests/test_feat_004_feature.py:81: TypeError
+____________ test_datetime_configured_formats_tried_before_iso8601 _____________
+
+    def test_datetime_configured_formats_tried_before_iso8601() -> None:
+        """[REQ-004-4] Configured formats are attempted before ISO-8601 fallback."""
+        # '%Y-%d-%m' parses '2025-02-01' as Jan 2, whereas ISO-8601 parses it as Feb 1.
+>       dt_type = click.DateTime(formats=["%Y-%d-%m"], allow_iso8601=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'allow_iso8601'
+
+tests/test_feat_004_feature.py:99: TypeError
+_________ test_datetime_allow_iso8601_with_trailing_z_python310_compat _________
+
+    def test_datetime_allow_iso8601_with_trailing_z_python310_compat() -> None:
+        """[REQ-004-5] allow_iso8601=True parses trailing Z/z as UTC and rejects invalid values."""
+        est = timezone(timedelta(hours=-5))
+>       dt_type = click.DateTime(tzinfo=est, allow_iso8601=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'tzinfo'
+
+tests/test_feat_004_feature.py:111: TypeError
+__________ test_datetime_allow_iso8601_get_metavar_and_error_message ___________
+
+runner = <click.testing.CliRunner object at 0xffff85dbac00>
+
+    def test_datetime_allow_iso8601_get_metavar_and_error_message(runner) -> None:
+        """[REQ-004-6] allow_iso8601=True appends ISO-8601 to get_metavar and failure messages."""
+>       dt_type = click.DateTime(formats=["%Y-%m-%d"], allow_iso8601=True)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'allow_iso8601'
+
+tests/test_feat_004_feature.py:128: TypeError
+_ test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true _
+
+    def test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true() -> None:
+        """[REQ-004-7] to_info_dict omits tzinfo completely and includes allow_iso8601 only when True."""
+>       with_tz_only = click.DateTime(formats=["%Y-%m-%d"], tzinfo=timezone.utc)
+                       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: DateTime.__init__() got an unexpected keyword argument 'tzinfo'
+
+tests/test_feat_004_feature.py:158: TypeError
+=========================== short test summary info ============================
+FAILED tests/test_feat_004_feature.py::test_datetime_default_behaviour_and_metadata_preserved
+FAILED tests/test_feat_004_feature.py::test_datetime_default_tzinfo_attached_to_naive_parsed_value
+FAILED tests/test_feat_004_feature.py::test_datetime_preserves_existing_offset_on_aware_value
+FAILED tests/test_feat_004_feature.py::test_datetime_direct_datetime_input_naive_and_aware
+FAILED tests/test_feat_004_feature.py::test_datetime_configured_formats_tried_before_iso8601
+FAILED tests/test_feat_004_feature.py::test_datetime_allow_iso8601_with_trailing_z_python310_compat
+FAILED tests/test_feat_004_feature.py::test_datetime_allow_iso8601_get_metavar_and_error_message
+FAILED tests/test_feat_004_feature.py::test_datetime_to_info_dict_omits_tzinfo_and_includes_allow_iso8601_only_when_true
+============================== 8 failed in 0.03s ===============================

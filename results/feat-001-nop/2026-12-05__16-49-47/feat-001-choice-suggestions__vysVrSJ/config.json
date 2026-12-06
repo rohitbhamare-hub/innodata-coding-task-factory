@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-001-choice-suggestions"
+    },
+    "trial_name": "feat-001-choice-suggestions__vysVrSJ",
+    "trials_dir": "results/feat-001-nop/2026-12-05__16-49-47",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "496c4ad4-b6d6-46f8-b414-d02cde9796b4"
+}

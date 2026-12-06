@@ -1,0 +1,138 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 7 items
+
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled FAILED [ 14%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches FAILED [ 28%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices FAILED [ 42%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value FAILED [ 57%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize FAILED [ 71%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict FAILED [ 85%]
+tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import FAILED [100%]
+
+=================================== FAILURES ===================================
+________________ test_choice_suggest_on_error_default_disabled _________________
+
+runner = <click.testing.CliRunner object at 0xffffbc450c50>
+
+    def test_choice_suggest_on_error_default_disabled(runner) -> None:
+        """[REQ-001-1] [REQ-001-2] suggest_on_error defaults to False and preserves exact baseline errors."""
+        choice = click.Choice(["foo", "bar", "baz"])
+>       assert choice.suggest_on_error is False
+               ^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: 'Choice' object has no attribute 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:18: AttributeError
+___________ test_choice_suggest_on_error_single_and_multiple_matches ___________
+
+runner = <click.testing.CliRunner object at 0xffffbc450800>
+
+    def test_choice_suggest_on_error_single_and_multiple_matches(runner) -> None:
+        """[REQ-001-3] suggest_on_error=True appends single or multiple close matches via _format_possibilities."""
+>       single_choice = click.Choice(["deploy", "delete", "status"], suggest_on_error=True)
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:40: TypeError
+_______ test_choice_suggest_on_error_no_close_matches_and_empty_choices ________
+
+    def test_choice_suggest_on_error_no_close_matches_and_empty_choices() -> None:
+        """[REQ-001-2] No suggestions or trailing space when no close matches exist or choices is empty."""
+>       choice = click.Choice(["alpha", "beta"], suggest_on_error=True)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:66: TypeError
+____ test_choice_suggest_on_error_case_insensitive_preserves_display_value _____
+
+runner = <click.testing.CliRunner object at 0xffffbc44f710>
+
+    def test_choice_suggest_on_error_case_insensitive_preserves_display_value(runner) -> None:
+        """[REQ-001-4] Case-insensitive matching compares normalized keys and formats original display values."""
+>       choice = click.Choice(
+            ["DeployProd", "CheckStatus", "BuildAll"],
+            case_sensitive=False,
+            suggest_on_error=True,
+        )
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:81: TypeError
+_________ test_choice_suggest_on_error_enum_custom_and_token_normalize _________
+
+runner = <click.testing.CliRunner object at 0xffffbc45b8f0>
+
+    def test_choice_suggest_on_error_enum_custom_and_token_normalize(runner) -> None:
+        """[REQ-001-4] Supports Enum choices, custom objects, and ctx.token_normalize_func."""
+    
+        class Color(enum.Enum):
+            CRIMSON = 1
+            COBALT = 2
+            CANARY = 3
+    
+>       enum_choice = click.Choice(Color, case_sensitive=False, suggest_on_error=True)
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:107: TypeError
+__________________ test_choice_suggest_on_error_to_info_dict ___________________
+
+    def test_choice_suggest_on_error_to_info_dict() -> None:
+        """[REQ-001-5] to_info_dict omits suggest_on_error when False and includes it when True."""
+        default_choice = click.Choice(("a", "b"))
+        assert default_choice.to_info_dict() == {
+            "param_type": "Choice",
+            "name": "choice",
+            "choices": ("a", "b"),
+            "case_sensitive": True,
+        }
+        assert "suggest_on_error" not in default_choice.to_info_dict()
+    
+>       enabled_choice = click.Choice(("a", "b"), suggest_on_error=True)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+
+tests/test_types/test_feat_001_feature.py:150: TypeError
+_______________ test_choice_suggest_on_error_lazy_difflib_import _______________
+
+    def test_choice_suggest_on_error_lazy_difflib_import() -> None:
+        """[REQ-001-6] difflib is imported lazily only when suggest_on_error=True formats an error."""
+        script = (
+            "import sys, click\n"
+            "assert 'difflib' not in sys.modules\n"
+            "c_off = click.Choice(['alpha', 'beta'], suggest_on_error=False)\n"
+            "c_off.get_invalid_choice_message('alph', None)\n"
+            "assert 'difflib' not in sys.modules\n"
+            "c_on = click.Choice(['alpha', 'beta'], suggest_on_error=True)\n"
+            "assert 'difflib' not in sys.modules\n"
+            "msg = c_on.get_invalid_choice_message('alph', None)\n"
+            "assert 'difflib' in sys.modules\n"
+            "assert \"Did you mean 'alpha'?\" in msg\n"
+        )
+        proc = subprocess.run(
+            [sys.executable, "-c", script],
+            env=os.environ.copy(),
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+>       assert proc.returncode == 0, proc.stderr
+E       AssertionError: Traceback (most recent call last):
+E           File "<string>", line 3, in <module>
+E         TypeError: Choice.__init__() got an unexpected keyword argument 'suggest_on_error'
+E         
+E       assert 1 == 0
+E        +  where 1 = CompletedProcess(args=['/usr/local/bin/python3.12', '-c', 'import sys, click\nassert \'difflib\' not in sys.modules\nc_off = click.Choice([\'alpha\', \'beta\'], suggest_on_error=False)\nc_off.get_invalid_choice_message(\'alph\', None)\nassert \'difflib\' not in sys.modules\nc_on = click.Choice([\'alpha\', \'beta\'], suggest_on_error=True)\nassert \'difflib\' not in sys.modules\nmsg = c_on.get_invalid_choice_message(\'alph\', None)\nassert \'difflib\' in sys.modules\nassert "Did you mean \'alpha\'?" in msg\n'], returncode=1, stdout='', stderr='Traceback (most recent call last):\n  File "<string>", line 3, in <module>\nTypeError: Choice.__init__() got an unexpected keyword argument \'suggest_on_error\'\n').returncode
+
+tests/test_types/test_feat_001_feature.py:181: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_default_disabled
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_single_and_multiple_matches
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_no_close_matches_and_empty_choices
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_case_insensitive_preserves_display_value
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_enum_custom_and_token_normalize
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_to_info_dict
+FAILED tests/test_types/test_feat_001_feature.py::test_choice_suggest_on_error_lazy_difflib_import
+============================== 7 failed in 0.05s ===============================

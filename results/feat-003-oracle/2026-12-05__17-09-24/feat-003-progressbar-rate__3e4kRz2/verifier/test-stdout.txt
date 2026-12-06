@@ -1,0 +1,15 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 6 items
+
+tests/test_feat_003_feature.py::test_progressbar_show_rate_default_false_preserves_output PASSED [ 16%]
+tests/test_feat_003_feature.py::test_progressbar_format_rate_fake_clock_and_one_decimal PASSED [ 33%]
+tests/test_feat_003_feature.py::test_progressbar_format_rate_zero_pos_and_zero_elapsed_guard PASSED [ 50%]
+tests/test_feat_003_feature.py::test_progressbar_rate_custom_unit_and_indeterminate_length PASSED [ 66%]
+tests/test_feat_003_feature.py::test_progressbar_rate_visible_after_completion_and_before_item_show_func PASSED [ 83%]
+tests/test_feat_003_feature.py::test_progressbar_format_pos_unchanged_with_custom_unit PASSED [100%]
+
+============================== 6 passed in 0.02s ===============================

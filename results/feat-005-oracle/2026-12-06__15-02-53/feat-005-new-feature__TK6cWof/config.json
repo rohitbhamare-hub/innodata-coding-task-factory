@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-005-new-feature"
+    },
+    "trial_name": "feat-005-new-feature__TK6cWof",
+    "trials_dir": "results/feat-005-oracle/2026-12-06__15-02-53",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "65072166-dbd2-4e84-9add-138d43e3796d"
+}

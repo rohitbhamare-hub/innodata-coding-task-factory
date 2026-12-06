@@ -1,0 +1,32 @@
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 3 items
+
+tests/test_feat_005_feature.py::test_help_formatter_tracks_structured_usage_text_and_sections PASSED [ 33%]
+tests/test_feat_005_feature.py::test_help_formatter_exports_valid_json PASSED [ 66%]
+tests/test_feat_005_feature.py::test_help_formatter_optional_definition_list_sorting_and_command_help PASSED [100%]
+
+============================== 3 passed in 0.01s ===============================
+============================= test session starts ==============================
+platform linux -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /usr/local/bin/python3.12
+cachedir: .pytest_cache
+rootdir: /app
+configfile: pyproject.toml
+collecting ... collected 11 items
+
+tests/test_formatting.py::test_basic_functionality PASSED                [  9%]
+tests/test_formatting.py::test_formatting_empty_help_lines PASSED        [ 18%]
+tests/test_formatting.py::test_formatting_usage_error_nested PASSED      [ 27%]
+tests/test_formatting.py::test_help_formatter_write_text PASSED          [ 36%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-default-prefix] PASSED [ 45%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-custom-prefix] PASSED [ 54%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-indented] PASSED [ 63%]
+tests/test_formatting.py::test_help_formatter_write_usage[empty-args-long-prog] PASSED [ 72%]
+tests/test_formatting.py::test_help_formatter_write_usage[with-args-default-prefix] PASSED [ 81%]
+tests/test_formatting.py::test_command_write_usage_no_args[empty-options-metavar-no-params] PASSED [ 90%]
+tests/test_formatting.py::test_command_write_usage_no_args[none-options-metavar-no-params] PASSED [100%]
+
+============================== 11 passed in 0.02s ==============================

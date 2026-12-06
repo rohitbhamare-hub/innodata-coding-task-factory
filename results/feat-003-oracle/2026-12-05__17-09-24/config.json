@@ -1,0 +1,13 @@
+{
+    "job_name": "2026-12-05__17-09-24",
+    "jobs_dir": "results/feat-003-oracle",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "tasks": [
+        {
+            "path": "harbor_tasks/feat-003-progressbar-rate"
+        }
+    ]
+}

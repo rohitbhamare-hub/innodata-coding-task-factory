@@ -1,0 +1,12 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-002-group-aliases"
+    },
+    "trial_name": "feat-002-group-aliases__4B5Yw7r",
+    "trials_dir": "results/feat-002-oracle/2026-12-05__17-06-57",
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "a7f9e144-98ce-49c7-81bd-235523baaba0"
+}

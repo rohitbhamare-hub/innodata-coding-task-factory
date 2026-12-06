@@ -1,0 +1,15 @@
+{
+    "task": {
+        "path": "harbor_tasks/feat-002-group-aliases"
+    },
+    "trial_name": "feat-002-group-aliases__r5si2T7",
+    "trials_dir": "results/feat-002-nop/2026-12-06__14-59-36",
+    "agent": {
+        "name": "nop"
+    },
+    "environment": {
+        "type": "docker",
+        "delete": false
+    },
+    "job_id": "5e27c706-e11a-4445-bac7-ac971b50f2cb"
+}
